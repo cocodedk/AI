@@ -1,3 +1,42 @@
 # AI
 
 A project for understanding and explaining AI.
+
+## Thinking in tokens vs thinking in vectors
+
+A 90-second looping animation. Two identical networks solve the same maze:
+
+- **Left, explicit reasoning (chain of thought):** after every step the hidden state is squeezed into one written token, which is read back in. The tokens pile up underneath.
+- **Right, latent reasoning (Coconut style):** the last hidden state goes straight back in as the next input. No tokens are written, so several routes stay alive until the wrong ones fade.
+
+The run is simulated and illustrative, not a measurement of a real model. The info panel (the **i** button) explains the terms and links to the research.
+
+### Run it
+
+```sh
+npm install
+npm run dev
+```
+
+Controls: play/pause (space), restart, previous/next scene, speed, maze difficulty, labels, reset view, fullscreen. Drag to pan, scroll to zoom.
+
+### For agents
+
+The page declares WebMCP tools (`describe`, `get_state`, `play`, `pause`, `seek_scene`, `set_speed`, `set_difficulty`, `set_labels`); `/llms.txt` lists them.
+
+### Export a video
+
+```sh
+npm run build
+npm run export            # 1920×1080, 30 fps
+npm run export -- --4k --fps 60
+```
+
+Each frame is rendered by `renderAt(seconds)` on `/?record`, saved to `frames/`, and encoded with ffmpeg (must be installed).
+
+### Check
+
+```sh
+npm test
+npm run coverage
+```
