@@ -16,6 +16,8 @@ import { applyWorld, type View } from './view';
 export interface DrawOptions {
   labels: boolean;
   reduced: boolean;
+  /** Canvas y for the scene hints, so they clear the page's control bar; the stage's own place when absent. */
+  hintY?: number;
 }
 
 let cloud: ReturnType<typeof buildCloud> | null = null;
@@ -68,7 +70,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, v: View, frame: Frame, 
   drawAnswer(p, frame.answer);
   if (opt.labels) for (const l of frame.labels) drawLabel(p, l);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (opt.labels) drawPinned(ctx, v, frame.labels);
+  if (opt.labels) drawPinned(ctx, v, frame.labels, opt.hintY);
   if (frame.fade < 1) {
     ctx.globalAlpha = 1 - frame.fade;
     ctx.fillStyle = COLOR.background;

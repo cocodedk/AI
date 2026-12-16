@@ -28,8 +28,9 @@ export const EMBED_DX = -412;
 export const LOOP_Y = 735;
 export const STRIP_Y = 845;
 export const COUNTER_Y = 905;
-/** Scene hints sit in screen space at the bottom, below the close-ups' token strip; the control bar covers them only while in use. */
+/** Scene hints sit at the bottom of the stage in a video export, and just above the control bar on the page. */
 export const HINT_Y = 1040;
+export const HINT_ABOVE_BAR_PX = 96;
 export const HINT_SIZE = 28;
 export const TOKEN_TILE = 34;
 

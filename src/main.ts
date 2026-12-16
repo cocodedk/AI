@@ -1,6 +1,7 @@
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import './styles/main.css';
+import { HINT_ABOVE_BAR_PX } from './constants/layout';
 import { STATE_POINTS, STATE_POINTS_REDUCED } from './constants/sim';
 import { drawFrame } from './draw/scene';
 import { fitView } from './draw/view';
@@ -31,7 +32,11 @@ function render(): void {
   const frame = player.frame();
   const reduced = reducedQuery.matches;
   const view = fitView(canvas.width, canvas.height, frame.camera);
-  drawFrame(ctx, view, frame, player.run, reduced ? STATE_POINTS_REDUCED : STATE_POINTS, { labels: player.labels, reduced });
+  drawFrame(ctx, view, frame, player.run, reduced ? STATE_POINTS_REDUCED : STATE_POINTS, {
+    labels: player.labels,
+    reduced,
+    hintY: record ? undefined : canvas.height - HINT_ABOVE_BAR_PX * (canvas.height / innerHeight),
+  });
 }
 
 let last = performance.now();

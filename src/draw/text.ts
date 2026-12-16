@@ -18,7 +18,7 @@ export function drawLabel(p: Paint, l: Label): void {
 }
 
 /** Pinned labels are drawn in screen space after the world: they follow the camera sideways only; captions do not follow it. */
-export function drawPinned(ctx: CanvasRenderingContext2D, v: View, labels: readonly Label[]): void {
+export function drawPinned(ctx: CanvasRenderingContext2D, v: View, labels: readonly Label[], hintY?: number): void {
   for (const l of labels) {
     if (!(l.pinTop || l.caption) || l.alpha <= 0.01) continue;
     const x = l.caption ? v.ox + l.x * v.scale : worldToScreen(v, l.x, 0)[0];
@@ -27,6 +27,6 @@ export function drawPinned(ctx: CanvasRenderingContext2D, v: View, labels: reado
     ctx.font = `400 ${l.size * v.scale}px Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(l.text, x, v.oy + l.y * v.scale);
+    ctx.fillText(l.text, x, (l.caption ? hintY : undefined) ?? v.oy + l.y * v.scale);
   }
 }
