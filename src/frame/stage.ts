@@ -2,6 +2,8 @@ import {
   COUNTER_Y,
   HALF_W,
   HEADING_Y,
+  HINT_SIZE,
+  HINT_Y,
   LOOP_Y,
   MAZE_FOREGROUND,
   MAZE_FOREGROUND_Y,
@@ -13,7 +15,7 @@ import {
   STAGE_H,
   STRIP_Y,
 } from '../constants/layout';
-import { CAMERA_EASE_SECONDS, SCENES, T } from '../constants/timing';
+import { CAMERA_EASE_SECONDS, HINT_FADE_SECONDS, SCENES, T } from '../constants/timing';
 import { decodePoint, embedPoint, outputPoint } from './paths';
 import { SCENE } from './sides';
 import { ease, lerp, ramp, window4 } from './timeline';
@@ -71,6 +73,14 @@ export function labelsAt(w: number): Label[] {
     out.push({ text: 'Hidden state', x: outputPoint(side).x, y: NETWORK_Y - 100, size: small, alpha: window4(w, ...T.hiddenLabel) });
   }
   return out;
+}
+
+/** One short caption per scene, fading in and out with the scene. */
+export function hintsAt(w: number): Label[] {
+  return SCENES.map((s) => ({
+    text: s.hint, x: HALF_W, y: HINT_Y, size: HINT_SIZE, caption: true,
+    alpha: window4(w, s.start, s.start + HINT_FADE_SECONDS, s.end - HINT_FADE_SECONDS, s.end),
+  }));
 }
 
 export function counterLabel(side: number, value: number, alpha: number): Label {

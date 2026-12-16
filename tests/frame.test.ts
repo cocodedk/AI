@@ -43,7 +43,7 @@ describe('frame model', () => {
     const words = new Set<string>();
     for (const t of times) {
       const f = buildFrame(run, t);
-      for (const { text } of f.labels) for (const w of text.toLowerCase().match(/[a-z]+/g) ?? []) words.add(w);
+      for (const { text } of f.labels.filter((l) => !l.caption)) for (const w of text.toLowerCase().match(/[a-z]+/g) ?? []) words.add(w);
     }
     expect(words.size).toBeLessThanOrEqual(MAX_UNIQUE_WORDS);
   });

@@ -1,7 +1,7 @@
 import type { Run } from '../sim/run';
 import { explicitSide } from './explicitSide';
 import { latentSide } from './latentSide';
-import { answerAt, cameraAt, counterLabel, fadeAt, headingsAt, labelsAt, mazesAt, separatorAt, solvedAt } from './stage';
+import { answerAt, cameraAt, counterLabel, fadeAt, headingsAt, hintsAt, labelsAt, mazesAt, separatorAt, solvedAt } from './stage';
 import { sceneIndexAt, wrap } from './timeline';
 import type { Frame } from './types';
 
@@ -19,7 +19,7 @@ export function buildFrame(run: Run, t: number): Frame {
     separator: separatorAt(w),
     mazes: mazesAt(w),
     solved: solvedAt(w),
-    labels: [...headingsAt(w), ...labelsAt(w), ...sides.map((s, i) => counterLabel(i, s.counter, s.counterAlpha))],
+    labels: [...headingsAt(w), ...labelsAt(w), ...hintsAt(w), ...sides.map((s, i) => counterLabel(i, s.counter, s.counterAlpha))],
     answer: answerAt(w),
     sides,
   };

@@ -28,6 +28,9 @@ export const EMBED_DX = -412;
 export const LOOP_Y = 735;
 export const STRIP_Y = 845;
 export const COUNTER_Y = 905;
+/** Scene hints sit in screen space at the bottom, below the close-ups' token strip; the control bar covers them only while in use. */
+export const HINT_Y = 1040;
+export const HINT_SIZE = 28;
 export const TOKEN_TILE = 34;
 
 /** Maze, small above each network; larger in the centre at the start and in the foreground in scene 6. */

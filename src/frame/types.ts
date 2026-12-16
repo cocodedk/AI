@@ -14,6 +14,8 @@ export interface Label extends Point {
   size: number;
   /** Pinned to the top of the screen, following the camera only sideways. */
   pinTop?: boolean;
+  /** A scene hint: drawn in screen space at the bottom centre, ignoring the camera. */
+  caption?: boolean;
 }
 
 export interface HiddenStateFrame extends Point {
