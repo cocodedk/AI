@@ -28,7 +28,7 @@ function slab(p: Paint, side: number, layer: number, alpha: number): void {
   ctx.beginPath();
   corners.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
   ctx.closePath();
-  ctx.fillStyle = 'rgba(130,207,255,0.025)';
+  ctx.fillStyle = `${COLOR.activation}08`;
   ctx.fill();
   ctx.stroke();
 }
@@ -83,7 +83,7 @@ export function drawNetwork(p: Paint, side: number, f: SideFrame): void {
         const h = hash(layer, row, col);
         const depth = 0.55 + 0.45 * (col / (LAYER_COLS - 1));
         ctx.globalAlpha = base * depth * (0.35 + 0.65 * a * h);
-        ctx.fillStyle = a * h > 0.25 ? COLOR.activation : '#3A5578';
+        ctx.fillStyle = a * h > 0.25 ? COLOR.activation : COLOR.wall;
         ctx.fillRect(x - dot / 2, y - dot / 2, dot, dot);
         if (a * h > 0.45) glow(p, COLOR.activation, x, y, 9, 0.5 * a * h * base);
         if (f.context > 0 && h < f.context * 0.45) glow(p, COLOR.explicit, x, y, 6, 0.22 * base);

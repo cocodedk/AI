@@ -37,7 +37,7 @@ export function drawPlane(p: Paint, x: number, color: string, light: number, alp
   const { ctx } = p;
   const h = PLANE_HEIGHT / 2;
   ctx.globalAlpha = alpha * (0.35 + 0.65 * light);
-  ctx.strokeStyle = light > 0.05 ? color : '#3A5578';
+  ctx.strokeStyle = light > 0.05 ? color : COLOR.wall;
   ctx.fillStyle = color;
   ctx.lineWidth = 1.2 * p.px;
   ctx.beginPath();
@@ -68,7 +68,7 @@ function drawCandidates(p: Paint, side: number, f: SideFrame): void {
     p.ctx.globalAlpha = alpha * 0.8;
     p.ctx.fillStyle = COLOR.explicit;
     p.ctx.fillRect(x + TOKEN_TILE * 0.55, y - 2, BAR * prob * 2, 4);
-    drawTile(p, x, y, TOKEN_TILE * 0.8, d.labels[i], alpha, top && d.chosen > 0.5 ? COLOR.explicit : '#7A6A4E');
+    drawTile(p, x, y, TOKEN_TILE * 0.8, d.labels[i], alpha, top && d.chosen > 0.5 ? COLOR.explicit : COLOR.candidate);
   }
 }
 

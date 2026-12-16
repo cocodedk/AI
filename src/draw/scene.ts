@@ -29,8 +29,8 @@ function backdrop(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.fillStyle = COLOR.background;
   ctx.fillRect(0, 0, w, h);
   const g = ctx.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max(w, h) * 0.7);
-  g.addColorStop(0, 'rgba(35,52,77,0.28)');
-  g.addColorStop(1, 'rgba(5,8,16,0)');
+  g.addColorStop(0, `${COLOR.inactive}59`);
+  g.addColorStop(1, `${COLOR.background}00`);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
 }

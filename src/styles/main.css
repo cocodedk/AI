@@ -1,8 +1,8 @@
 :root {
-  --bg: #050810;
+  --bg: #0e1830;
   --text: #e8edf5;
   --muted: #8a97ab;
-  --line: #23344d;
+  --line: #3d5a82;
   --accent: #82cfff;
   font-family: Inter, system-ui, sans-serif;
   color: var(--text);

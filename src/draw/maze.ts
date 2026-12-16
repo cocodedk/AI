@@ -6,7 +6,6 @@ import { support } from '../sim/reasoning';
 import type { Run } from '../sim/run';
 import { glow, mixColor, type Paint } from './context';
 
-const WALL = '#3A5578';
 
 function centre(m: Maze, at: MazePlacement, cell: number): [number, number] {
   const s = at.size / m.size;
@@ -19,7 +18,7 @@ function walls(p: Paint, m: Maze, at: MazePlacement): void {
   const x0 = at.x - at.size / 2;
   const y0 = at.y - at.size / 2;
   ctx.globalAlpha = at.alpha * 0.9;
-  ctx.strokeStyle = WALL;
+  ctx.strokeStyle = COLOR.wall;
   ctx.lineWidth = Math.max(1.3 * p.px, s * 0.05);
   ctx.lineCap = 'round';
   ctx.beginPath();
