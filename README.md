@@ -2,6 +2,12 @@
 
 A project for understanding and explaining AI.
 
+## Website
+
+- [English](https://ai.cocode.dk/)
+- [Dansk (Danish)](https://ai.cocode.dk/da/)
+- [فارسی (Persian)](https://ai.cocode.dk/fa/)
+
 ## Thinking in tokens vs thinking in vectors
 
 A 90-second looping animation. Two identical networks solve the same maze:
