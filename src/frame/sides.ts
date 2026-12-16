@@ -1,6 +1,6 @@
 import { MAZE_SMALL, MAZE_Y, SIDE_CENTER_X } from '../constants/layout';
 import { STATE_CLUSTERS } from '../constants/sim';
-import { SCENES, T } from '../constants/timing';
+import { CIRCULATE_FADE_SECONDS, SCENES, T } from '../constants/timing';
 import { forward, stateAt } from './cycles';
 import { inputPoint, mix } from './paths';
 import { ease, ramp, window4 } from './timeline';
@@ -78,4 +78,11 @@ export function withWeights(state: HiddenStateFrame | null, weights: readonly nu
 
 export function uniformWeights(level: number, bright: number): number[] {
   return Array.from({ length: STATE_CLUSTERS }, (_, i) => (i === bright ? 1 : level));
+}
+
+/** Fade-in of the conclusion's circulation, from its phase (0 at the scene's start): 0 when not circulating. */
+export function circulationIn(circulate: number | null | undefined): number {
+  if (circulate === null || circulate === undefined) return 0;
+  const c = SCENES[SCENE.conclusion];
+  return ease(Math.min(1, (circulate * (c.end - c.start)) / CIRCULATE_FADE_SECONDS));
 }

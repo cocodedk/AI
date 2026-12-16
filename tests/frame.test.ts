@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LOOP_SECONDS, RUN_END, SCENES } from '../src/constants/timing';
+import { LATENT_CYCLES } from '../src/constants/sim';
 import { buildFrame } from '../src/frame/model';
 import { stepTarget } from '../src/frame/timeline';
 import { createRun } from '../src/sim/run';
@@ -62,7 +63,9 @@ describe('frame model', () => {
     for (const d of ['simple', 'medium', 'complex'] as const) {
       const r = createRun(d);
       expect(r.attempts.at(-1)!.success).toBe(true);
-      expect(buildFrame(r, 78).solved).toBeGreaterThan(0.99);
+      const f = buildFrame(r, 78);
+      expect(f.solved).toBeGreaterThan(0.99);
+      expect(f.sides.map((s) => s.mazeProgress)).toEqual([r.tokens.length, LATENT_CYCLES]);
     }
   });
 });

@@ -102,6 +102,7 @@ function latentOverlay(p: Paint, run: Run, at: MazePlacement, cycle: number, sol
 export function drawMaze(p: Paint, run: Run, side: number, at: MazePlacement, progress: number | null, solved: number): void {
   if (at.alpha <= 0) return;
   const m = run.maze;
+  p.ctx.save();
   walls(p, m, at);
   const w = (at.size / m.size) * 0.2;
   if (progress !== null) {
@@ -113,5 +114,5 @@ export function drawMaze(p: Paint, run: Run, side: number, at: MazePlacement, pr
   const [gx, gy] = centre(m, at, m.exit);
   glow(p, COLOR.input, ex, ey, at.size / m.size, 0.8 * at.alpha);
   glow(p, COLOR.success, gx, gy, at.size / m.size, 0.9 * at.alpha);
-  p.ctx.globalCompositeOperation = 'source-over';
+  p.ctx.restore();
 }

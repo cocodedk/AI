@@ -2,6 +2,8 @@
 export const LOOP_SECONDS = 90;
 /** How long a scene hint takes to fade in or out. */
 export const HINT_FADE_SECONDS = 0.6;
+/** How long the conclusion's circulating streams take to fade in. */
+export const CIRCULATE_FADE_SECONDS = 1;
 
 export interface SceneSpec {
   readonly id: string;

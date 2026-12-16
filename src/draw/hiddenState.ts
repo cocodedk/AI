@@ -117,9 +117,9 @@ export function drawHiddenState(p: Paint, cloud: Cloud, s: HiddenStateFrame, lat
     ctx.strokeStyle = color;
     ctx.globalAlpha = s.alpha * dim * (0.12 + 0.6 * w);
     ctx.beginPath();
+    const breathe = 0.85 + 0.15 * w;
     for (let i = 0; i < cloud.perCluster; i++) {
       const k = (c * cloud.perCluster + i) * 3;
-      const breathe = 0.85 + 0.15 * w;
       const depth = project(
         ox + cloud.local[k] * breathe + cloud.drift[k] * scatter,
         oy + cloud.local[k + 1] * breathe + cloud.drift[k + 1] * scatter,
@@ -140,9 +140,10 @@ export function drawHiddenState(p: Paint, cloud: Cloud, s: HiddenStateFrame, lat
       for (let i = 0; i < LINKS && (i + 1) * LINK_STRIDE < cloud.perCluster; i++) {
         const a = (c * cloud.perCluster + i * LINK_STRIDE) * 3;
         const b = (c * cloud.perCluster + i * LINK_STRIDE + LINK_STRIDE) * 3;
-        project(ox + cloud.local[a], oy + cloud.local[a + 1], oz + cloud.local[a + 2], spin + c * 0.4 * w, s.flatten, r, s.x, s.y);
+        const at = (k: number): number => project(ox + cloud.local[k] * breathe + cloud.drift[k] * scatter, oy + cloud.local[k + 1] * breathe + cloud.drift[k + 1] * scatter, oz + cloud.local[k + 2] * breathe + cloud.drift[k + 2] * scatter, spin + c * 0.4 * w, s.flatten, r, s.x, s.y);
+        at(a);
         ctx.moveTo(proj[0], proj[1]);
-        project(ox + cloud.local[b], oy + cloud.local[b + 1], oz + cloud.local[b + 2], spin + c * 0.4 * w, s.flatten, r, s.x, s.y);
+        at(b);
         ctx.lineTo(proj[0], proj[1]);
       }
       ctx.stroke();

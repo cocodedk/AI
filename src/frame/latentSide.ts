@@ -4,7 +4,7 @@ import { support } from '../sim/reasoning';
 import type { Run } from '../sim/run';
 import { latentCycle, stateAt } from './cycles';
 import { decodePoint, mix, outputPoint } from './paths';
-import { baseSide, introParts, runIntro, SCENE, withWeights } from './sides';
+import { baseSide, introParts, runIntro, SCENE, withWeights, circulationIn } from './sides';
 import { ease, ramp } from './timeline';
 import type { SideFrame } from './types';
 
@@ -57,7 +57,7 @@ export function latentSide(run: Run, w: number): SideFrame {
   return {
     ...base,
     ...parts,
-    loopAlpha: base.network * (LOOP_IDLE + (1 - LOOP_IDLE) * Math.max(inLoop, parts.circulate !== undefined ? 1 : 0)),
+    loopAlpha: base.network * (LOOP_IDLE + (1 - LOOP_IDLE) * Math.max(inLoop, circulationIn(parts.circulate))),
     mazeProgress: parts.mazeProgress ?? null,
   } as SideFrame;
 }

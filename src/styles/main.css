@@ -15,7 +15,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
 
 .bar {
   position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
-  display: flex; gap: 6px; align-items: center; padding: 8px 10px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; padding: 8px 10px;
+  width: max-content; max-width: calc(100vw - 16px);
   background: rgba(10, 16, 28, 0.86); border: 1px solid var(--line); border-radius: 12px;
   transition: opacity 0.4s;
 }

@@ -1,5 +1,5 @@
 // Renders the 90-second loop frame by frame through the page's renderAt(seconds), then encodes an MP4 with ffmpeg.
-// Usage: npm run export -- [--4k] [--fps 30|60]   (needs `npm run build` first and ffmpeg on PATH)
+// Usage: npm run export -- [--4k] [--fps 30|60]   (needs `npm run build` first, `npx playwright install chromium` once, and ffmpeg on PATH)
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
 import { chromium } from 'playwright';

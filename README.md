@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Controls: play/pause (space), restart, previous/next scene, speed, maze difficulty, labels, reset view, fullscreen. Drag to pan, scroll to zoom.
+Controls: play/pause (space, when no button has focus), restart, previous/next scene, speed, maze difficulty, labels, reset view, fullscreen. Drag to pan, scroll to zoom.
 
 ### For agents
 
@@ -27,6 +27,7 @@ The page declares WebMCP tools (`describe`, `get_state`, `play`, `pause`, `seek_
 ### Export a video
 
 ```sh
+npx playwright install chromium   # once: the browser that renders the frames
 npm run build
 npm run export            # 1920×1080, 30 fps
 npm run export -- --4k --fps 60

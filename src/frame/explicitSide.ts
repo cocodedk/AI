@@ -1,8 +1,8 @@
-import { PHASE_DECODE, PHASE_TRAVEL, PREVIEW_TOKEN_CYCLES, SCENES, T, EXPLICIT_PHASES } from '../constants/timing';
+import { PHASE_DECODE, PHASE_EMBED, PHASE_TRAVEL, PREVIEW_TOKEN_CYCLES, SCENES, T, EXPLICIT_PHASES } from '../constants/timing';
 import type { Run } from '../sim/run';
 import { explicitCycle, stateAt } from './cycles';
 import { decodePoint, mix, outputPoint } from './paths';
-import { baseSide, introParts, runIntro, SCENE, uniformWeights, withWeights } from './sides';
+import { baseSide, circulationIn, introParts, runIntro, SCENE, uniformWeights, withWeights } from './sides';
 import { ease, phaseOf, ramp } from './timeline';
 import type { SideFrame } from './types';
 
@@ -35,9 +35,11 @@ function cyclesAt(run: Run, w: number, start: number, end: number, count: number
   const x = f - k;
   const parts = explicitCycle(SIDE, x, run.tokens[k], k);
   const done = emitted(k, x);
+  // The forward pass forms the next cycle's state from nothing, so it takes that cycle's attempt: no pop at the boundary.
+  const forming = phaseOf(x, EXPLICIT_PHASES).phase > PHASE_EMBED;
   return {
     ...parts,
-    state: withWeights(parts.state, uniformWeights(0.55, attemptOf(run, k))),
+    state: withWeights(parts.state, uniformWeights(0.55, attemptOf(run, forming ? k + 1 : k))),
     strip: run.tokens.slice(0, done),
     counter: done,
     context: (CONTEXT_MAX * done) / run.tokens.length,
@@ -75,7 +77,7 @@ export function explicitSide(run: Run, w: number): SideFrame {
     ...base,
     ...parts,
     stripAlpha: scene >= SCENE.bottleneck && scene < SCENE.conclusion ? 1 - ramp(w, T.background[0] + 1, T.background[1]) : 0,
-    loopAlpha: base.network * (LOOP_IDLE + (1 - LOOP_IDLE) * Math.max(inLoop, parts.circulate !== undefined ? 1 : 0)),
+    loopAlpha: base.network * (LOOP_IDLE + (1 - LOOP_IDLE) * Math.max(inLoop, circulationIn(parts.circulate))),
     mazeProgress: parts.mazeProgress ?? (scene === SCENE.conclusion ? all : null),
   } as SideFrame;
 }

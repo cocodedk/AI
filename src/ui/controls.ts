@@ -75,6 +75,7 @@ export function mountControls(root: HTMLElement, canvas: HTMLCanvasElement, play
     idle = window.setTimeout(() => bar.matches(':hover, :focus-within') ? wake() : bar.classList.add('idle'), UI_IDLE_MS);
   };
   addEventListener('pointermove', wake);
+  addEventListener('pointerdown', wake);
   addEventListener('keydown', (e) => {
     wake();
     if (e.key === ' ' && e.target === document.body) {

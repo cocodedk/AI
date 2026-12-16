@@ -1,6 +1,7 @@
 import { COLOR } from '../constants/colors';
 import { TOKEN_TILE } from '../constants/layout';
 import { explicitLoop, latentLoop, pointOnCubic, pointOnPolyline } from '../frame/paths';
+import { circulationIn } from '../frame/sides';
 import type { SideFrame } from '../frame/types';
 import { glow, type Paint } from './context';
 import { drawTile } from './tokens';
@@ -36,7 +37,7 @@ function explicitPath(p: Paint, f: SideFrame, tokens: readonly string[]): void {
     for (let i = 0; i < CIRCULATING_TILES; i++) {
       const u = (f.circulate * 3 + i / CIRCULATING_TILES) % 1;
       const q = pointOnPolyline(pts, u);
-      drawTile(p, q.x, q.y, TOKEN_TILE * 0.8, tokens[i % tokens.length], f.dim * Math.min(1, f.network));
+      drawTile(p, q.x, q.y, TOKEN_TILE * 0.8, tokens[i % tokens.length], f.dim * Math.min(1, f.network) * circulationIn(f.circulate));
     }
   }
 }
@@ -68,13 +69,14 @@ function latentPath(p: Paint, f: SideFrame): void {
     }
   }
   if (f.circulate !== null) {
+    const enter = circulationIn(f.circulate);
     for (let i = 0; i < STREAM; i++) {
       const u = (f.circulate * 3 + i / STREAM) % 1;
       const q = pointOnCubic(c, u);
       const off = Math.sin(i * 2.3) * 7;
-      ctx.globalAlpha = f.dim * f.network * 0.85;
+      ctx.globalAlpha = f.dim * f.network * 0.85 * enter;
       ctx.fillRect(q.x - 1.6, q.y + off - 1.6, 3.2, 3.2);
-      if (i % 15 === 0) glow(p, COLOR.latent, q.x, q.y, 22, 0.3 * f.dim);
+      if (i % 15 === 0) glow(p, COLOR.latent, q.x, q.y, 22, 0.3 * f.dim * enter);
     }
   }
   ctx.globalCompositeOperation = 'source-over';
