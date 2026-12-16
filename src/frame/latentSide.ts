@@ -23,7 +23,8 @@ function cyclesAt(run: Run, w: number, start: number, end: number, count: number
   const f = Math.min(Math.max((w - start) / (end - start), 0), 0.99999) * count;
   const k = Math.floor(f);
   const parts = latentCycle(SIDE, f - k, k);
-  const cycle = parts.state?.cycle ?? k;
+  // Mid-pass there is no state: the pass is already heading for cycle k + 1, so progress must not snap back.
+  const cycle = parts.state?.cycle ?? k + 1;
   return { ...parts, state: withWeights(parts.state, latentWeights(run, cycle)), mazeProgress: cycle };
 }
 
@@ -43,7 +44,7 @@ export function latentSide(run: Run, w: number): SideFrame {
   } else if (scene <= SCENE.exploration) {
     const intro = runIntro(SIDE, w);
     parts = intro
-      ? { ...intro, state: withWeights(intro.state ?? null, latentWeights(run, 0)), mazeProgress: 0 }
+      ? { ...intro, state: withWeights(intro.state ?? null, latentWeights(run, w < T.runWave[0] ? PREVIEW_LATENT_CYCLES : 0)), mazeProgress: 0 }
       : cyclesAt(run, w, T.cyclesStart, SCENES[SCENE.exploration].end, LATENT_CYCLES);
   } else if (scene === SCENE.answer) {
     const move = ease(ramp(w, T.finalDecode[0], T.finalDecode[1]));

@@ -64,7 +64,8 @@ export function explicitSide(run: Run, w: number): SideFrame {
     parts = intro ? { ...intro, state: withWeights(intro.state ?? null, uniformWeights(0.55, 0)), mazeProgress: 0 } : cyclesAt(run, w, T.cyclesStart, SCENES[SCENE.exploration].end, all);
   } else if (scene === SCENE.answer) {
     const move = ease(ramp(w, T.finalDecode[0], T.finalDecode[1]));
-    const state = { ...resting.state!, ...mix(outputPoint(SIDE), decodePoint(SIDE), move), alpha: 1 - ramp(w, T.finalDecode[1] - 0.4, T.finalDecode[1]), flatten: move };
+    const last = withWeights(resting.state, uniformWeights(0.55, attemptOf(run, all - 1)));
+    const state = { ...last!, ...mix(outputPoint(SIDE), decodePoint(SIDE), move), alpha: 1 - ramp(w, T.finalDecode[1] - 0.4, T.finalDecode[1]), flatten: move };
     parts = { state, strip: run.tokens, counter: all, context: CONTEXT_MAX, mazeProgress: all, decode: { glow: Math.sin(Math.PI * ramp(w, T.finalDecode[0], T.finalDecode[1] + 0.8)), candidates: 0, chosen: 0, probs: [], labels: [] } };
   } else {
     parts = { circulate: ramp(w, SCENES[SCENE.conclusion].start, SCENES[SCENE.conclusion].end), wave: (w * 0.5) % 1 };
