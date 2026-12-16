@@ -3,10 +3,10 @@ import { DIFFICULTIES } from '../constants/sim';
 import { LOOP_SECONDS, SCENES, SPEEDS, UI_IDLE_MS } from '../constants/timing';
 import { sceneIndexAt } from '../frame/timeline';
 import type { Player } from '../player';
+import { LANG, LANG_PAGES, S } from '../i18n';
 import { mountInfo } from './info';
 
 const ZOOM_STEP = 1.1;
-const DIFFICULTY_LABEL = { simple: 'Simple', medium: 'Medium', complex: 'Complex' } as const;
 
 function button(text: string, title: string, onClick: () => void): HTMLButtonElement {
   const b = document.createElement('button');
@@ -16,6 +16,20 @@ function button(text: string, title: string, onClick: () => void): HTMLButtonEle
   b.setAttribute('aria-label', title);
   b.addEventListener('click', onClick);
   return b;
+}
+
+/** Links to the same animation in the other languages. */
+function languageLinks(): HTMLElement[] {
+  return LANG_PAGES.filter((l) => l.lang !== LANG).map((l) => {
+    const a = document.createElement('a');
+    a.className = 'lang';
+    a.href = l.path;
+    a.lang = l.lang;
+    a.hreflang = l.lang;
+    a.textContent = l.name;
+    a.title = `${S.controls.language}: ${l.name}`;
+    return a;
+  });
 }
 
 function sep(): HTMLElement {
@@ -29,17 +43,17 @@ export function mountControls(root: HTMLElement, canvas: HTMLCanvasElement, play
   const bar = document.createElement('div');
   bar.className = 'bar';
   const info = mountInfo(root, player);
-  const play = button('❚❚', 'Play or pause (space)', () => player.setPlaying(!player.playing));
+  const play = button('❚❚', S.controls.play, () => player.setPlaying(!player.playing));
   const time = document.createElement('span');
   time.className = 'time';
-  const speeds = SPEEDS.map((s) => button(`${s}×`, `Speed ${s}×`, () => player.setSpeed(s)));
-  const levels = DIFFICULTIES.map((d) => button(DIFFICULTY_LABEL[d], `${DIFFICULTY_LABEL[d]} maze`, () => player.setDifficulty(d)));
-  const labels = button('Aa', 'Show or hide labels', () => player.setLabels(!player.labels));
+  const speeds = SPEEDS.map((s) => button(`${s}×`, `${S.controls.speed} ${s}×`, () => player.setSpeed(s)));
+  const levels = DIFFICULTIES.map((d) => button(S.controls.difficulty[d], `${S.controls.maze}: ${S.controls.difficulty[d]}`, () => player.setDifficulty(d)));
+  const labels = button('Aa', S.controls.labels, () => player.setLabels(!player.labels));
   bar.append(
-    button('⟲', 'Restart', () => player.restart()),
-    button('‹', 'Previous scene', () => player.step(-1)),
+    button('⟲', S.controls.restart, () => player.restart()),
+    button('‹', S.controls.previous, () => player.step(-1)),
     play,
-    button('›', 'Next scene', () => player.step(1)),
+    button('›', S.controls.next, () => player.step(1)),
     time,
     sep(),
     ...speeds,
@@ -47,9 +61,11 @@ export function mountControls(root: HTMLElement, canvas: HTMLCanvasElement, play
     ...levels,
     sep(),
     labels,
-    button('⌖', 'Reset view', () => player.resetCamera()),
-    button('⛶', 'Fullscreen', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())),
-    button('i', 'About this animation', () => info.toggle()),
+    button('⌖', S.controls.resetView, () => player.resetCamera()),
+    button('⛶', S.controls.fullscreen, () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())),
+    button('i', S.controls.about, () => info.toggle()),
+    sep(),
+    ...languageLinks(),
   );
   root.append(bar);
 
@@ -63,7 +79,7 @@ export function mountControls(root: HTMLElement, canvas: HTMLCanvasElement, play
   sync();
 
   const showTime = (): void => {
-    time.textContent = `${SCENES[sceneIndexAt(player.t)].id} · ${Math.floor(player.t)}/${LOOP_SECONDS}s`;
+    time.textContent = `${S.scenes[SCENES[sceneIndexAt(player.t)].id as keyof typeof S.scenes]} · ${Math.floor(player.t)}/${LOOP_SECONDS}s`;
     requestAnimationFrame(showTime);
   };
   showTime();

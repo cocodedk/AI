@@ -1,3 +1,4 @@
+import { S } from '../i18n';
 import {
   COUNTER_Y,
   HALF_W,
@@ -61,16 +62,16 @@ export function mazesAt(w: number): MazePlacement[] {
 export function labelsAt(w: number): Label[] {
   const small = 26;
   const out: Label[] = [
-    { text: 'Find the path', x: HALF_W, y: STAGE_H / 2 + 230, size: 34, alpha: window4(w, ...T.findPath) },
-    { text: 'Decode', x: decodePoint(0).x, y: NETWORK_Y - 150, size: small, alpha: window4(w, 18.6, 19.4, 24.5, 25.3) },
-    { text: 'Embed', x: embedPoint(0).x, y: NETWORK_Y - 150, size: small, alpha: window4(w, 22.6, 23.4, 26.5, 27.3) },
-    { text: 'Continuous state', x: SIDE_CENTER_X[1], y: LOOP_Y + 110, size: small, alpha: window4(w, 33, 33.8, 38.5, 39.3) },
-    { text: 'Same answer', x: HALF_W, y: NETWORK_Y + 130, size: 34, alpha: window4(w, ...T.sameAnswer) },
-    { text: 'Think in tokens', x: SIDE_CENTER_X[0], y: STRIP_Y + 20, size: 34, alpha: window4(w, ...T.closing) },
-    { text: 'Think in vectors', x: SIDE_CENTER_X[1], y: STRIP_Y + 20, size: 34, alpha: window4(w, ...T.closing) },
+    { text: S.labels.findPath, x: HALF_W, y: STAGE_H / 2 + 230, size: 34, alpha: window4(w, ...T.findPath) },
+    { text: S.labels.decode, x: decodePoint(0).x, y: NETWORK_Y - 150, size: small, alpha: window4(w, 18.6, 19.4, 24.5, 25.3) },
+    { text: S.labels.embed, x: embedPoint(0).x, y: NETWORK_Y - 150, size: small, alpha: window4(w, 22.6, 23.4, 26.5, 27.3) },
+    { text: S.labels.continuousState, x: SIDE_CENTER_X[1], y: LOOP_Y + 110, size: small, alpha: window4(w, 33, 33.8, 38.5, 39.3) },
+    { text: S.labels.sameAnswer, x: HALF_W, y: NETWORK_Y + 130, size: 34, alpha: window4(w, ...T.sameAnswer) },
+    { text: S.labels.thinkTokens, x: SIDE_CENTER_X[0], y: STRIP_Y + 20, size: 34, alpha: window4(w, ...T.closing) },
+    { text: S.labels.thinkVectors, x: SIDE_CENTER_X[1], y: STRIP_Y + 20, size: 34, alpha: window4(w, ...T.closing) },
   ];
   for (const side of [0, 1]) {
-    out.push({ text: 'Hidden state', x: outputPoint(side).x, y: NETWORK_Y - 100, size: small, alpha: window4(w, ...T.hiddenLabel) });
+    out.push({ text: S.labels.hiddenState, x: outputPoint(side).x, y: NETWORK_Y - 100, size: small, alpha: window4(w, ...T.hiddenLabel) });
   }
   return out;
 }
@@ -78,20 +79,20 @@ export function labelsAt(w: number): Label[] {
 /** One short caption per scene, fading in and out with the scene. */
 export function hintsAt(w: number): Label[] {
   return SCENES.map((s) => ({
-    text: s.hint, x: HALF_W, y: HINT_Y, size: HINT_SIZE, caption: true,
+    text: S.hints[s.id as keyof typeof S.hints], x: HALF_W, y: HINT_Y, size: HINT_SIZE, caption: true,
     alpha: window4(w, s.start, s.start + HINT_FADE_SECONDS, s.end - HINT_FADE_SECONDS, s.end),
   }));
 }
 
 export function counterLabel(side: number, value: number, alpha: number): Label {
-  return { text: `Tokens: ${value}`, x: SIDE_CENTER_X[side], y: COUNTER_Y, size: 24, alpha };
+  return { text: `${S.labels.tokens}: ${value}`, x: SIDE_CENTER_X[side], y: COUNTER_Y, size: 24, alpha };
 }
 
 export function headingsAt(w: number): Label[] {
   const alpha = ease(ramp(w, T.headingsIn[0], T.headingsIn[1]));
   return [
-    { text: 'Explicit reasoning', x: SIDE_CENTER_X[0], y: HEADING_Y, size: 30, alpha, pinTop: true },
-    { text: 'Latent reasoning', x: SIDE_CENTER_X[1], y: HEADING_Y, size: 30, alpha, pinTop: true },
+    { text: S.labels.explicit, x: SIDE_CENTER_X[0], y: HEADING_Y, size: 30, alpha, pinTop: true },
+    { text: S.labels.latent, x: SIDE_CENTER_X[1], y: HEADING_Y, size: 30, alpha, pinTop: true },
   ];
 }
 

@@ -10,18 +10,17 @@ export interface SceneSpec {
   readonly start: number;
   readonly end: number;
   /** A short caption that says what the scene shows. */
-  readonly hint: string;
 }
 
 export const SCENES: readonly SceneSpec[] = [
-  { id: 'problem', start: 0, end: 8, hint: 'One maze, two identical networks' },
-  { id: 'inside', start: 8, end: 18, hint: 'Both networks read the maze the same way' },
-  { id: 'bottleneck', start: 18, end: 32, hint: 'With words: each step is squeezed into one token' },
-  { id: 'continuous', start: 32, end: 46, hint: 'Without words: the whole hidden state loops back in' },
-  { id: 'comparison', start: 46, end: 61, hint: 'Left writes every step down, right thinks silently' },
-  { id: 'exploration', start: 61, end: 76, hint: 'Left tries one path at a time, right weighs several at once' },
-  { id: 'answer', start: 76, end: 84, hint: 'Different routes, same answer' },
-  { id: 'conclusion', start: 84, end: 90, hint: 'Words can be read; vectors keep more' },
+  { id: 'problem', start: 0, end: 8 },
+  { id: 'inside', start: 8, end: 18 },
+  { id: 'bottleneck', start: 18, end: 32 },
+  { id: 'continuous', start: 32, end: 46 },
+  { id: 'comparison', start: 46, end: 61 },
+  { id: 'exploration', start: 61, end: 76 },
+  { id: 'answer', start: 76, end: 84 },
+  { id: 'conclusion', start: 84, end: 90 },
 ];
 
 /** The shared run that drives counters, token strip and maze overlays spans scenes 5 and 6. */
