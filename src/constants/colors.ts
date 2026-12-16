@@ -5,7 +5,8 @@ export const COLOR = {
   /** Inference: activity moving through the networks, in light neon green. */
   activation: '#B4FF6B',
   explicit: '#FFB547',
-  latent: '#27E5C3',
+  /** Latent reasoning (thinking in vectors), in neon red. */
+  latent: '#FF2E3E',
   alternative: '#A78BFA',
   success: '#8CF5A5',
   discarded: '#64738D',
