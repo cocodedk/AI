@@ -46,3 +46,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
   position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 8px;
   color: var(--text); background: transparent; border: 1px solid var(--line); cursor: pointer;
 }
+
+.bar a.lang {
+  font: 500 13px Inter, Vazirmatn, sans-serif; color: var(--text); text-decoration: none;
+  border: 1px solid transparent; border-radius: 8px; height: 32px; padding: 0 9px; display: inline-flex; align-items: center;
+}
+.bar a.lang:hover { border-color: var(--line); }
+.bar a.lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Media controls keep their left-to-right order in Persian; the text itself still reads right to left. */
+[dir='rtl'] .bar { direction: ltr; }
+[dir='rtl'] .info, [dir='rtl'] .bar button, [dir='rtl'] .bar .time { font-family: Vazirmatn, Inter, sans-serif; }
+[dir='rtl'] .bar .time { direction: rtl; unicode-bidi: isolate; }

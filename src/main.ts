@@ -1,5 +1,6 @@
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
+import { RTL } from './i18n';
 import './styles/main.css';
 import { HINT_ABOVE_BAR_PX } from './constants/layout';
 import { STATE_POINTS, STATE_POINTS_REDUCED } from './constants/sim';
@@ -55,7 +56,12 @@ function tick(now: number): void {
 
 addEventListener('resize', resize);
 resize();
-await Promise.all([document.fonts.load('400 30px Inter'), document.fonts.load('600 30px Inter')]);
+if (RTL) await import('@fontsource/vazirmatn/400.css');
+await Promise.all([
+  document.fonts.load('400 30px Inter'),
+  document.fonts.load('600 30px Inter'),
+  ...(RTL ? [document.fonts.load('400 30px Vazirmatn', 'فارسی')] : []),
+]);
 
 if (record) {
   player.setPlaying(false);

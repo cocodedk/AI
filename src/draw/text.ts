@@ -1,4 +1,5 @@
 import { COLOR } from '../constants/colors';
+import { RTL, TEXT_FONT } from '../i18n';
 import type { Label } from '../frame/types';
 import type { Paint } from './context';
 import { type View, worldToScreen } from './view';
@@ -11,7 +12,8 @@ export function drawLabel(p: Paint, l: Label): void {
   const { ctx } = p;
   ctx.globalAlpha = l.alpha;
   ctx.fillStyle = COLOR.text;
-  ctx.font = `400 ${l.size * p.zoom ** -ZOOM_DAMPING}px Inter, sans-serif`;
+  ctx.font = `400 ${l.size * p.zoom ** -ZOOM_DAMPING}px ${TEXT_FONT}`;
+  ctx.direction = RTL ? 'rtl' : 'ltr';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(l.text, l.x, l.y);
@@ -24,7 +26,8 @@ export function drawPinned(ctx: CanvasRenderingContext2D, v: View, labels: reado
     const x = l.caption ? v.ox + l.x * v.scale : worldToScreen(v, l.x, 0)[0];
     ctx.globalAlpha = l.alpha;
     ctx.fillStyle = COLOR.text;
-    ctx.font = `400 ${l.size * v.scale}px Inter, sans-serif`;
+    ctx.font = `400 ${l.size * v.scale}px ${TEXT_FONT}`;
+    ctx.direction = RTL ? 'rtl' : 'ltr';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(l.text, x, (l.caption ? hintY : undefined) ?? v.oy + l.y * v.scale);
