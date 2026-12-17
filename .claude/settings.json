@@ -1,6 +1,9 @@
 {
   "skillOverrides": {
     "blast-install": "off",
-    "done-to-merged": "on"
+    "github-setup": "off",
+    "project-skill-trim": "off",
+    "done-to-merged": "on",
+    "pi-review": "on"
   }
 }
