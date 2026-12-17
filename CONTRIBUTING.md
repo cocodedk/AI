@@ -3,7 +3,7 @@
 Thanks for helping. This project is a small animation that compares explicit chain-of-thought with latent reasoning. It is written in TypeScript with Vite, and tested with Vitest.
 
 ## Local Setup
-1. Install Node.js 22.12 or newer, which comes with npm.
+1. Install Node.js 22 (22.12 or newer), 24, or 26 and newer, which comes with npm.
 2. Clone the repository.
 3. Install the dependencies:
    ```
@@ -56,7 +56,7 @@ Run these once after cloning (Windows contributors use `core.autocrlf true` inst
 git config pull.rebase true          # rebase on pull instead of a merge commit
 git config core.autocrlf input       # turn CRLF into LF on commit (macOS/Linux)
 git config push.autoSetupRemote true # git push works without -u the first time
-git config init.defaultBranch main   # default branch name for new repos
+git config --global init.defaultBranch main # default branch name for new repos
 ```
 
 ## Good to Know About the Hooks
