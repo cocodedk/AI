@@ -40,7 +40,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
 .intro p { margin: 0; line-height: 1.45; }
 footer a { color: inherit; display: inline-block; line-height: 44px; }
 /* The description and credits show and hide with the control bar, and stay out of a recording. */
-body:not(:has(.bar:not(.idle))) :is(.intro, footer) { opacity: 0; pointer-events: none; }
+body:not(:has(.bar:not(.idle))) :is(.intro, footer:not(:focus-within, :hover)) { opacity: 0; pointer-events: none; }
 
 .info {
   position: fixed; top: 0; right: 0; height: 100%; width: min(440px, 100vw); overflow-y: auto;
