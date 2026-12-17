@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+# Check the first line of the message, ignoring comment lines the editor adds.
+FIRST=$(grep -v '^#' "$1" | sed -n '1p')
+# Git's own merge and revert messages are allowed as they are.
+if ! echo "$FIRST" | grep -qE '^((feat|fix|chore|docs|style|refactor|test|ci|build|perf|revert)(\(.+\))?!?: .+|Merge |Revert ")'; then
+  echo "ERROR: Commit message must follow Conventional Commits." >&2
+  echo "  Example: feat: add user login" >&2
+  echo "  Types: feat|fix|chore|docs|style|refactor|test|ci|build|perf|revert" >&2
+  exit 1
+fi
