@@ -10,7 +10,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
-#stage { display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
+#stage { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
 #stage.dragging { cursor: grabbing; }
 
 .bar {
@@ -23,13 +23,24 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
 .bar.idle { opacity: 0; pointer-events: none; }
 .bar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
 .bar button {
-  font: 500 13px Inter, sans-serif; color: var(--text); background: transparent;
-  border: 1px solid transparent; border-radius: 8px; min-width: 34px; height: 32px; padding: 0 9px; cursor: pointer;
+  font: 500 16px Inter, sans-serif; color: var(--text); background: transparent;
+  border: 1px solid transparent; border-radius: 8px; min-width: 44px; height: 44px; padding: 0 10px; cursor: pointer;
 }
 .bar button:hover { border-color: var(--line); }
 .bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .bar button[aria-pressed='true'] { background: #13233a; border-color: var(--accent); }
-.bar .time { font: 500 12px Inter, sans-serif; color: var(--muted); min-width: 128px; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
+.bar .time { font: 500 16px Inter, sans-serif; color: var(--muted); min-width: 128px; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
+
+.intro, footer {
+  position: relative; z-index: 1; max-width: min(380px, 100vw - 28px); margin-inline-start: 14px;
+  font: 400 14px Inter, Vazirmatn, sans-serif; color: var(--muted); transition: opacity 0.4s;
+}
+.intro { pointer-events: none; }
+.intro h1 { font-size: 18px; font-weight: 600; color: var(--text); margin: 14px 0 4px; }
+.intro p { margin: 0; line-height: 1.45; }
+footer a { color: inherit; display: inline-block; line-height: 44px; }
+/* The description and credits show and hide with the control bar, and stay out of a recording. */
+body:not(:has(.bar:not(.idle))) :is(.intro, footer:not(:focus-within, :hover)) { opacity: 0; pointer-events: none; }
 
 .info {
   position: fixed; top: 0; right: 0; height: 100%; width: min(440px, 100vw); overflow-y: auto;
@@ -48,8 +59,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
 }
 
 .bar a.lang {
-  font: 500 13px Inter, Vazirmatn, sans-serif; color: var(--text); text-decoration: none;
-  border: 1px solid transparent; border-radius: 8px; height: 32px; padding: 0 9px; display: inline-flex; align-items: center;
+  font: 500 16px Inter, Vazirmatn, sans-serif; color: var(--text); text-decoration: none;
+  border: 1px solid transparent; border-radius: 8px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center;
 }
 .bar a.lang:hover { border-color: var(--line); }
 .bar a.lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

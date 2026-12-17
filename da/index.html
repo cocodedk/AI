@@ -1,13 +1,77 @@
 <!DOCTYPE html>
 <html lang="da">
   <head>
+    <!-- SEO keywords:
+         primary:   tankekæde vs. latent ræsonnering
+         secondary: latent ræsonnering, Coconut, hvordan AI ræsonnerer
+         intent:    informational
+    -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>At tænke i tokens og at tænke i vektorer</title>
-    <meta name="description" content="En animation, der sammenligner synlig tankekæde-ræsonnering med latent ræsonnering inde i to ens neurale netværk." />
+    <title>Tankekæde vs. latent ræsonnering, animeret · Cocode</title>
+    <meta name="description" content="Se to ens neurale netværk løse den samme labyrint: det ene ræsonnerer i ord (tankekæde), det andet i vektorer (latent ræsonnering). Tryk på afspil og sammenlign." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ai.cocode.dk/da/" />
+    <link rel="alternate" hreflang="en" href="https://ai.cocode.dk/" />
+    <link rel="alternate" hreflang="da" href="https://ai.cocode.dk/da/" />
+    <link rel="alternate" hreflang="fa" href="https://ai.cocode.dk/fa/" />
+    <link rel="alternate" hreflang="x-default" href="https://ai.cocode.dk/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cocode" />
+    <meta property="og:title" content="Tankekæde vs. latent ræsonnering" />
+    <meta property="og:description" content="Se to ens neurale netværk løse den samme labyrint: det ene ræsonnerer i ord (tankekæde), det andet i vektorer (latent ræsonnering). Tryk på afspil og sammenlign." />
+    <meta property="og:url" content="https://ai.cocode.dk/da/" />
+    <meta property="og:image" content="https://ai.cocode.dk/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="De to netværk side om side: tokens til venstre, en rød løkke af vektorer til højre." />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tankekæde vs. latent ræsonnering" />
+    <meta name="twitter:description" content="Se to ens neurale netværk løse den samme labyrint: det ene ræsonnerer i ord (tankekæde), det andet i vektorer (latent ræsonnering). Tryk på afspil og sammenlign." />
+    <meta name="twitter:image" content="https://ai.cocode.dk/og.png" />
+    <meta name="twitter:image:alt" content="De to netværk side om side: tokens til venstre, en rød løkke af vektorer til højre." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tankekæde vs. latent ræsonnering",
+  "description": "Se to ens neurale netværk løse den samme labyrint: det ene ræsonnerer i ord (tankekæde), det andet i vektorer (latent ræsonnering). Tryk på afspil og sammenlign.",
+  "url": "https://ai.cocode.dk/da/",
+  "inLanguage": "da",
+  "learningResourceType": "Animation",
+  "isAccessibleForFree": true,
+  "image": "https://ai.cocode.dk/og.png",
+  "author": {
+    "@type": "Person",
+    "name": "Babak Bandpey",
+    "url": "https://cocode.dk",
+    "sameAs": [
+      "https://linkedin.com/in/babakbandpey",
+      "https://github.com/cocodedk"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cocode",
+    "url": "https://cocode.dk"
+  },
+  "isBasedOn": "https://github.com/cocodedk/AI"
+}
+    </script>
   </head>
   <body>
-    <canvas id="stage" aria-label="Animation: det samme netværk ræsonnerer i tokens til venstre og i vektorer til højre"></canvas>
+    <main>
+      <div class="intro">
+        <h1>Tankekæde vs. latent ræsonnering</h1>
+        <p>En animation på 90 sekunder: til venstre ræsonnerer en sprogmodel skridt for skridt i skrevne tokens; til højre ræsonnerer den samme model i kontinuerlige vektorer (latent ræsonnering, som i Coconut). Begge løser den samme labyrint.</p>
+      </div>
+      <canvas id="stage" aria-label="Animation: det samme netværk ræsonnerer i tokens til venstre og i vektorer til højre"></canvas>
+    </main>
+    <footer>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Lavet af <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></footer>
     <div id="ui"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
