@@ -37,6 +37,7 @@ npx playwright install chromium   # once: the browser that renders the frames
 npm run build
 npm run export            # 1920×1080, 30 fps
 npm run export -- --4k --fps 60
+npm run export -- --og     # the 1200×630 social card, public/og.png
 ```
 
 Each frame is rendered by `renderAt(seconds)` on `/?record`, saved to `frames/`, and encoded with ffmpeg (must be installed).

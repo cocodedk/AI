@@ -1,10 +1,10 @@
-# Thinking in tokens vs thinking in vectors
+# Chain-of-thought vs latent reasoning
 
 > A 90-second looping animation comparing explicit chain-of-thought reasoning (left) with latent reasoning in Coconut style (right). Two identical networks solve the same maze. The run is simulated and illustrative.
 
 ## WebMCP tools
 
-The page `/` (index.html) declares WebMCP tools through `document.modelContext.registerTool`. Use them instead of clicking the canvas.
+The pages `/` (English), `/da/` (Danish) and `/fa/` (Persian) each declare the same WebMCP tools through `document.modelContext.registerTool`. Use them instead of clicking the canvas.
 
 - `describe`: what the page shows, its scenes in order, and the current playback state.
 - `get_state`: the current time, scene, play state, speed, labels and maze difficulty.
