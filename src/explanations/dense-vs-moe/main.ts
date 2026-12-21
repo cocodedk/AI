@@ -5,7 +5,7 @@ import { fitView, WIDE_CAMERA } from '../../shared/view';
 import { playbackTools, registerTools } from '../../shared/webmcp';
 import { DESCRIPTION, INFO } from './about';
 import { LOOP_SECONDS, SCENES } from './constants/timing';
-import { drawFrame } from './draw';
+import { drawFrame } from './draw/scene';
 import { buildFrame, settled } from './frame';
 import { S } from './i18n';
 

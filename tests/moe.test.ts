@@ -3,8 +3,8 @@ import { explanation } from '../src/catalogue';
 import { DESCRIPTION, INFO } from '../src/explanations/dense-vs-moe/about';
 import { ACTIVE_EXPERTS, EXPERTS, JOB_SECONDS, MEMORY_GB, SOURCE_URL } from '../src/explanations/dense-vs-moe/constants/facts';
 import { LANE_SLOTS } from '../src/explanations/dense-vs-moe/constants/layout';
-import { LOOP_SECONDS, SCENES, SETTLED_BEFORE_END_SECONDS } from '../src/explanations/dense-vs-moe/constants/timing';
-import { drawFrame } from '../src/explanations/dense-vs-moe/draw';
+import { LOOP_SECONDS, SCENES, SETTLED_BEFORE_END_SECONDS, SOFT_LIT_ALPHA } from '../src/explanations/dense-vs-moe/constants/timing';
+import { drawFrame } from '../src/explanations/dense-vs-moe/draw/scene';
 import { ALL_PARTS, buildFrame, expertsFor, settled } from '../src/explanations/dense-vs-moe/frame';
 import { Playback } from '../src/shared/playback';
 import { fitView, WIDE_CAMERA } from '../src/shared/view';
@@ -32,6 +32,8 @@ describe('dense vs MoE frame', () => {
     expect([dense.lit, dense.litAlpha, dense.token]).toEqual([ALL_PARTS, 1, null]);
     expect(moe.lit).toHaveLength(ACTIVE_EXPERTS);
     expect(buildFrame(0.5).sides[1].litAlpha).toBe(0);
+    expect(buildFrame(1.6).sides[0].sweep).toBeLessThan(1);
+    expect(dense.sweep).toBe(1);
   });
 
   it('grows the memory bars to the measured sizes', () => {
@@ -45,10 +47,10 @@ describe('dense vs MoE frame', () => {
     const [denseRead, moeRead] = buildFrame(15.5).sides;
     expect(denseRead.lane).toMatchObject({ kind: 'tiles', from: LANE_SLOTS });
     expect(denseRead.litAlpha).toBe(0);
-    expect(moeRead.lane).toMatchObject({ from: 15 });
+    expect(Math.floor((moeRead.lane as { from: number }).from)).toBe(15);
     expect(moeRead.litAlpha).toBe(1);
     const [denseWrite, moeWrite] = buildFrame(23.5).sides;
-    expect(denseWrite.lane).toMatchObject({ kind: 'tiles', from: 0, to: 10 });
+    expect(denseWrite.lane).toMatchObject({ kind: 'tiles', from: 0, to: (LANE_SLOTS * 50) / 110 });
     expect(moeWrite.lane).toMatchObject({ to: LANE_SLOTS });
     expect(buildFrame(21).sides[0].litAlpha).toBe(1);
   });
@@ -71,7 +73,8 @@ describe('dense vs MoE frame', () => {
     expect(buildFrame(35).advice).toBe(0);
     const last = buildFrame(42);
     expect([last.advice, last.ratio]).toEqual([1, 0]);
-    expect(last.sides.map((s) => [s.lane, s.number, s.litAlpha])).toEqual([[null, null, 0], [null, null, 0]]);
+    expect(last.sides.map((s) => [s.lane, s.number, s.litAlpha])).toEqual([[null, null, SOFT_LIT_ALPHA], [null, null, SOFT_LIT_ALPHA]]);
+    expect([buildFrame(38.3).finale, last.finale]).toEqual([expect.closeTo(0.0556, 3), 1]);
     expect(buildFrame(37.9).sides[0].alpha).toBeLessThan(0.5);
   });
 
@@ -90,6 +93,7 @@ describe('dense vs MoE frame', () => {
 
 describe('dense vs MoE page', () => {
   it('paints the whole loop without throwing, with the caption above the bar or on the stage', () => {
+    (globalThis as unknown as { document: unknown }).document = { createElement: () => ({ width: 0, height: 0, getContext: () => fakeContext(64, 64).ctx }) };
     const fake = fakeContext(1920, 1080);
     const view = fitView(1920, 1080, WIDE_CAMERA);
     for (let t = 0; t < LOOP_SECONDS; t += DRAW_STEP_SECONDS) drawFrame(fake.ctx, view, buildFrame(t), t > 10 ? 900 : undefined);
