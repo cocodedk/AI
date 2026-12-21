@@ -1,107 +1,38 @@
-import { STAGE_H, STAGE_W } from '../constants/layout';
+import { STAGE_H, STAGE_W } from '../../../shared/constants/stage';
+import { button, mountBar, sep } from '../../../shared/ui/bar';
 import { DIFFICULTIES } from '../constants/sim';
-import { LOOP_SECONDS, SCENES, SPEEDS, UI_IDLE_MS } from '../constants/timing';
-import { sceneIndexAt } from '../frame/timeline';
+import { S } from '../i18n';
 import type { Player } from '../player';
-import { LANG, LANG_PAGES, S } from '../i18n';
-import { mountInfo } from './info';
 
 const ZOOM_STEP = 1.1;
 
-function button(text: string, title: string, onClick: () => void): HTMLButtonElement {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = text;
-  b.title = title;
-  b.setAttribute('aria-label', title);
-  b.addEventListener('click', onClick);
-  return b;
-}
+/** Research the info panel links to. */
+const LINKS: [string, string][] = [
+  ['Training Large Language Models to Reason in a Continuous Latent Space (Coconut)', 'https://arxiv.org/abs/2412.06769'],
+  ['Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach', 'https://arxiv.org/abs/2502.05171'],
+  ['Chain-of-Thought Prompting Elicits Reasoning in Large Language Models', 'https://arxiv.org/abs/2201.11903'],
+];
 
-/** Links to the same animation in the other languages. */
-function languageLinks(): HTMLElement[] {
-  return LANG_PAGES.filter((l) => l.lang !== LANG).map((l) => {
-    const a = document.createElement('a');
-    a.className = 'lang';
-    a.href = l.path;
-    a.lang = l.lang;
-    a.hreflang = l.lang;
-    a.textContent = l.name;
-    a.title = `${S.controls.language}: ${l.name}`;
-    return a;
-  });
-}
-
-function sep(): HTMLElement {
-  const s = document.createElement('span');
-  s.className = 'sep';
-  return s;
-}
-
-/** The control bar (fades when idle), drag-to-pan and wheel-to-zoom. */
+/** The shared control bar with this animation's own buttons, plus drag-to-pan and wheel-to-zoom. */
 export function mountControls(root: HTMLElement, canvas: HTMLCanvasElement, player: Player): void {
-  const bar = document.createElement('div');
-  bar.className = 'bar';
-  const info = mountInfo(root, player);
-  const play = button('❚❚', S.controls.play, () => player.setPlaying(!player.playing));
-  const time = document.createElement('span');
-  time.className = 'time';
-  const speeds = SPEEDS.map((s) => button(`${s}×`, `${S.controls.speed} ${s}×`, () => player.setSpeed(s)));
   const levels = DIFFICULTIES.map((d) => button(S.controls.difficulty[d], `${S.controls.maze}: ${S.controls.difficulty[d]}`, () => player.setDifficulty(d)));
   const labels = button('Aa', S.controls.labels, () => player.setLabels(!player.labels));
-  bar.append(
-    button('⟲', S.controls.restart, () => player.restart()),
-    button('‹', S.controls.previous, () => player.step(-1)),
-    play,
-    button('›', S.controls.next, () => player.step(1)),
-    time,
-    sep(),
-    ...speeds,
-    sep(),
-    ...levels,
-    sep(),
-    labels,
-    button('⌖', S.controls.resetView, () => player.resetCamera()),
-    button('⛶', S.controls.fullscreen, () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())),
-    button('i', S.controls.about, () => info.toggle()),
-    sep(),
-    ...languageLinks(),
-  );
-  root.append(bar);
+  mountBar(root, player, {
+    id: 'reasoning',
+    scenes: S.scenes,
+    extras: [...levels, sep(), labels, button('⌖', S.controls.resetView, () => player.resetCamera())],
+    info: { ...S.info, links: LINKS },
+  });
 
   const sync = (): void => {
-    play.textContent = player.playing ? '❚❚' : '▶';
-    speeds.forEach((b, i) => b.setAttribute('aria-pressed', String(SPEEDS[i] === player.speed)));
     levels.forEach((b, i) => b.setAttribute('aria-pressed', String(DIFFICULTIES[i] === player.run.difficulty)));
     labels.setAttribute('aria-pressed', String(player.labels));
   };
   player.onChange(sync);
   sync();
 
-  const showTime = (): void => {
-    time.textContent = `${S.scenes[SCENES[sceneIndexAt(player.t)].id as keyof typeof S.scenes]} · ${Math.floor(player.t)}/${LOOP_SECONDS}s`;
-    requestAnimationFrame(showTime);
-  };
-  showTime();
-
-  let idle = 0;
-  const wake = (): void => {
-    bar.classList.remove('idle');
-    clearTimeout(idle);
-    idle = window.setTimeout(() => bar.matches(':hover, :focus-within') ? wake() : bar.classList.add('idle'), UI_IDLE_MS);
-  };
-  addEventListener('pointermove', wake);
-  addEventListener('pointerdown', wake);
-  addEventListener('keydown', (e) => {
-    wake();
-    if (e.key === ' ' && e.target === document.body) {
-      e.preventDefault();
-      player.setPlaying(!player.playing);
-    }
-  });
-  wake();
-
   const worldPerPixel = (): number => 1 / (Math.min(innerWidth / STAGE_W, innerHeight / STAGE_H) * player.frame().camera.zoom);
+  canvas.classList.add('pannable');
   let drag: { x: number; y: number } | null = null;
   canvas.addEventListener('pointerdown', (e) => {
     drag = { x: e.clientX, y: e.clientY };

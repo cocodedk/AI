@@ -16,13 +16,15 @@ import {
   STAGE_H,
   STRIP_Y,
 } from '../constants/layout';
-import { CAMERA_EASE_SECONDS, HINT_FADE_SECONDS, SCENES, T } from '../constants/timing';
+import { HINT_FADE_SECONDS } from '../../../shared/constants/playback';
+import { CAMERA_EASE_SECONDS, SCENES, T } from '../constants/timing';
 import { decodePoint, embedPoint, outputPoint } from './paths';
 import { SCENE } from './sides';
 import { ease, lerp, ramp, window4 } from './timeline';
+import { WIDE_CAMERA } from '../../../shared/view';
 import type { Camera, Frame, Label, MazePlacement } from './types';
 
-const WIDE: Camera = { x: HALF_W, y: STAGE_H / 2, zoom: 1 };
+const WIDE = WIDE_CAMERA;
 /** Where the camera rests in each scene; it eases from the previous scene's framing. */
 /** How far the small mazes fade while the camera is close on one network, so they do not crowd the heading. */
 const CLOSE_UP_MAZE_FADE = 0.85;

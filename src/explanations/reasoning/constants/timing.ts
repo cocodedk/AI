@@ -1,16 +1,10 @@
+import type { SceneSpec } from '../../../shared/timeline';
+
 /** The cinematic loop and its eight scenes, in seconds (issue #1, section 9). */
 export const LOOP_SECONDS = 90;
-/** How long a scene hint takes to fade in or out. */
-export const HINT_FADE_SECONDS = 0.6;
 /** How long the conclusion's circulating streams take to fade in. */
 export const CIRCULATE_FADE_SECONDS = 1;
 
-export interface SceneSpec {
-  readonly id: string;
-  readonly start: number;
-  readonly end: number;
-  /** A short caption that says what the scene shows. */
-}
 
 export const SCENES: readonly SceneSpec[] = [
   { id: 'problem', start: 0, end: 8 },
@@ -69,7 +63,3 @@ export const T = {
   fadeOut: [88.5, 90],
 } as const;
 export const CAMERA_EASE_SECONDS = 2;
-
-export const SPEEDS = [0.25, 0.5, 1, 2] as const;
-export const DEFAULT_SPEED = 1;
-export const UI_IDLE_MS = 2500;

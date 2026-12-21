@@ -1,23 +1,24 @@
-import { S } from '../i18n';
-import type { Player } from '../player';
+import { C } from '../i18n';
+import type { Playback } from '../playback';
 
-const LINKS: [string, string][] = [
-  ['Training Large Language Models to Reason in a Continuous Latent Space (Coconut)', 'https://arxiv.org/abs/2412.06769'],
-  ['Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach', 'https://arxiv.org/abs/2502.05171'],
-  ['Chain-of-Thought Prompting Elicits Reasoning in Large Language Models', 'https://arxiv.org/abs/2201.11903'],
-];
+export interface InfoContent {
+  title: string;
+  sections: readonly (readonly [string, string])[];
+  /** Further reading: a title and its address. */
+  links: readonly (readonly [string, string])[];
+  note: string;
+}
 
-
-/** The side panel with explanations and research links. Opening it pauses the animation. */
-export function mountInfo(root: HTMLElement, player: Player): { toggle: () => void } {
+/** The side panel with explanations and links. Opening it pauses the animation. */
+export function mountInfo(root: HTMLElement, playback: Playback, content: InfoContent): { toggle: () => void } {
   const panel = document.createElement('aside');
   panel.className = 'info';
   panel.hidden = true;
-  panel.setAttribute('aria-label', S.controls.about);
+  panel.setAttribute('aria-label', C.controls.about);
   const h = document.createElement('h2');
-  h.textContent = S.info.title;
+  h.textContent = content.title;
   panel.append(h);
-  for (const [title, text] of S.info.sections) {
+  for (const [title, text] of content.sections) {
     const h3 = document.createElement('h3');
     h3.textContent = title;
     const p = document.createElement('p');
@@ -25,9 +26,9 @@ export function mountInfo(root: HTMLElement, player: Player): { toggle: () => vo
     panel.append(h3, p);
   }
   const h3 = document.createElement('h3');
-  h3.textContent = S.info.readMore;
+  h3.textContent = C.readMore;
   panel.append(h3);
-  for (const [title, href] of LINKS) {
+  for (const [title, href] of content.links) {
     const p = document.createElement('p');
     const a = document.createElement('a');
     a.href = href;
@@ -39,18 +40,18 @@ export function mountInfo(root: HTMLElement, player: Player): { toggle: () => vo
   }
   const note = document.createElement('p');
   note.className = 'note';
-  note.textContent = S.info.note;
+  note.textContent = content.note;
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'close';
   close.textContent = '✕';
-  close.setAttribute('aria-label', S.controls.close);
+  close.setAttribute('aria-label', C.controls.close);
   panel.append(note, close);
   root.append(panel);
 
   const toggle = (): void => {
     panel.hidden = !panel.hidden;
-    if (!panel.hidden) player.setPlaying(false);
+    if (!panel.hidden) playback.setPlaying(false);
   };
   close.addEventListener('click', toggle);
   addEventListener('keydown', (e) => {

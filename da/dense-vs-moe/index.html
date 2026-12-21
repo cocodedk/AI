@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <!-- SEO keywords:
+         primary:   tæt model vs. blanding af eksperter
+         secondary: MoE-model, tæt model, hvor hurtig er en sprogmodel
+         intent:    informational
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tæt model vs. blanding af eksperter (MoE), animeret · Cocode</title>
+    <meta name="description" content="En tæt sprogmodel bruger alle sine dele til hvert stykke af et ord; en model med blanding af eksperter (MoE) vælger nogle få. Se, hvad det betyder for hukommelse, hastighed og hele opgaven." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ai.cocode.dk/da/dense-vs-moe/" />
+    <link rel="alternate" hreflang="en" href="https://ai.cocode.dk/dense-vs-moe/" />
+    <link rel="alternate" hreflang="da" href="https://ai.cocode.dk/da/dense-vs-moe/" />
+    <link rel="alternate" hreflang="fa" href="https://ai.cocode.dk/fa/dense-vs-moe/" />
+    <link rel="alternate" hreflang="x-default" href="https://ai.cocode.dk/dense-vs-moe/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cocode" />
+    <meta property="og:title" content="Tæt model vs. blanding af eksperter" />
+    <meta property="og:description" content="En tæt sprogmodel bruger alle sine dele til hvert stykke af et ord; en model med blanding af eksperter (MoE) vælger nogle få. Se, hvad det betyder for hukommelse, hastighed og hele opgaven." />
+    <meta property="og:url" content="https://ai.cocode.dk/da/dense-vs-moe/" />
+    <meta property="og:image" content="https://ai.cocode.dk/dense-vs-moe/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="To gitre af små firkanter: alle lyser til venstre, nogle få lyser til højre." />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tæt model vs. blanding af eksperter" />
+    <meta name="twitter:description" content="En tæt sprogmodel bruger alle sine dele til hvert stykke af et ord; en model med blanding af eksperter (MoE) vælger nogle få. Se, hvad det betyder for hukommelse, hastighed og hele opgaven." />
+    <meta name="twitter:image" content="https://ai.cocode.dk/dense-vs-moe/og.png" />
+    <meta name="twitter:image:alt" content="To gitre af små firkanter: alle lyser til venstre, nogle få lyser til højre." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tæt model vs. blanding af eksperter",
+  "description": "En tæt sprogmodel bruger alle sine dele til hvert stykke af et ord; en model med blanding af eksperter (MoE) vælger nogle få. Se, hvad det betyder for hukommelse, hastighed og hele opgaven.",
+  "url": "https://ai.cocode.dk/da/dense-vs-moe/",
+  "inLanguage": "da",
+  "learningResourceType": "Animation",
+  "isAccessibleForFree": true,
+  "image": "https://ai.cocode.dk/dense-vs-moe/og.png",
+  "author": {
+    "@type": "Person",
+    "name": "Babak Bandpey",
+    "url": "https://cocode.dk",
+    "sameAs": [
+      "https://linkedin.com/in/babakbandpey",
+      "https://github.com/cocodedk"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cocode",
+    "url": "https://cocode.dk"
+  },
+  "isBasedOn": "https://github.com/cocodedk/AI",
+  "citation": "https://joshuawarren.com/blog/dense-vs-moe-head-to-head-selfforge/"
+}
+    </script>
+  </head>
+  <body>
+    <main>
+      <div class="intro">
+        <h1>Tæt model vs. blanding af eksperter</h1>
+        <p>En animation på 38 sekunder af to slags sprogmodeller: den ene bruger alle sine dele til hvert stykke af et ord, den anden vælger nogle få. Tallene kommer fra én test af Joshua Warren.</p>
+      </div>
+      <canvas id="stage" aria-label="Animation: en tæt model til venstre tænder alle sine dele, en model med blanding af eksperter til højre tænder nogle få"></canvas>
+    </main>
+    <footer>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Lavet af <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></footer>
+    <div id="ui"></div>
+    <script type="module" src="/src/explanations/dense-vs-moe/main.ts"></script>
+  </body>
+</html>

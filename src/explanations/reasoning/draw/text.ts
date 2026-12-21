@@ -1,5 +1,5 @@
 import { COLOR } from '../../../shared/constants/colors';
-import { RTL, TEXT_FONT } from '../i18n';
+import { RTL, TEXT_FONT } from '../../../shared/i18n';
 import type { Label } from '../frame/types';
 import type { Paint } from './context';
 import { type View, worldToScreen } from '../../../shared/view';

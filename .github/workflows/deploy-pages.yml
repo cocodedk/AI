@@ -9,6 +9,7 @@ on:
       - 'index.html'
       - 'da/**'
       - 'fa/**'
+      - 'dense-vs-moe/**'
       - 'vite.config.ts'
       - 'tsconfig.json'
       - 'package.json'

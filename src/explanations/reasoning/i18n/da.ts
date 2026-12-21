@@ -29,18 +29,9 @@ export const da: Strings = {
     tokens: 'Tokens',
   },
   controls: {
-    play: 'Afspil eller sæt på pause (mellemrum)',
     labels: 'Vis eller skjul tekster',
-    restart: 'Start forfra',
-    previous: 'Forrige scene',
-    next: 'Næste scene',
-    speed: 'Hastighed',
     resetView: 'Nulstil visning',
-    fullscreen: 'Fuld skærm',
-    about: 'Om animationen',
-    close: 'Luk',
     maze: 'Labyrint',
-    language: 'Sprog',
     difficulty: { simple: 'Let', medium: 'Middel', complex: 'Svær' },
   },
   info: {
@@ -56,7 +47,6 @@ export const da: Strings = {
       ['Coconut', 'Coconut (Chain of Continuous Thought) træner en model i at ræsonnere med sine egne skjulte tilstande i stedet for ord. Det hjalp på logiske opgaver, der kræver planlægning og at gå tilbage og prøve igen.'],
       ['Gentaget dybde', 'En anden metode gentager en blok af lag mange gange på det samme input, så modellen kan tænke længere uden at skrive flere tokens.'],
     ],
-    readMore: 'Læs mere (på engelsk)',
     note: 'Dette forløb er simuleret og forenklet for at vise idéen. Netværkene, tallene og vejene er illustrationer, ikke målinger af en rigtig model.',
   },
 };

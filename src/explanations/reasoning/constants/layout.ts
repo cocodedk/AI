@@ -1,9 +1,8 @@
-import { HALF_W } from '../../../shared/constants/stage';
+export { HALF_W, HINT_Y, SIDE_CENTER_X, STAGE_H } from '../../../shared/constants/stage';
 
-export { HALF_W, HINT_ABOVE_BAR_PX, HINT_SIZE, HINT_Y, STAGE_H, STAGE_W } from '../../../shared/constants/stage';
+export const HINT_SIZE = 28;
 
-/** Horizontal centre of each side: index 0 is explicit (left), 1 is latent (right). */
-export const SIDE_CENTER_X = [HALF_W / 2, HALF_W + HALF_W / 2] as const;
+/** Side indexes: 0 is explicit (left), 1 is latent (right). */
 export const SIDE_EXPLICIT = 0;
 export const SIDE_LATENT = 1;
 

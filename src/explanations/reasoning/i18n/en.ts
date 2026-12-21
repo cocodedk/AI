@@ -28,18 +28,9 @@ export const en = {
     tokens: 'Tokens',
   },
   controls: {
-    play: 'Play or pause (space)',
     labels: 'Show or hide labels',
-    restart: 'Restart',
-    previous: 'Previous scene',
-    next: 'Next scene',
-    speed: 'Speed',
     resetView: 'Reset view',
-    fullscreen: 'Fullscreen',
-    about: 'About this animation',
-    close: 'Close',
     maze: 'Maze',
-    language: 'Language',
     difficulty: { simple: 'Simple', medium: 'Medium', complex: 'Complex' },
   },
   info: {
@@ -55,7 +46,6 @@ export const en = {
       ['Coconut', 'Coconut (Chain of Continuous Thought) trains a model to reason with its own hidden states instead of words, which helped on logic problems that need planning and backtracking.'],
       ['Recurrent depth', 'Another approach repeats a block of layers many times on the same input, so the model can think longer without writing more tokens.'],
     ] as [string, string][],
-    readMore: 'Read more',
     note: 'This run is simulated and simplified to show the idea. The networks, numbers and paths are illustrations, not measurements of a real model.',
   },
 };

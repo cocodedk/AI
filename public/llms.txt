@@ -1,16 +1,26 @@
-# Chain-of-thought vs latent reasoning
+# AI explained in short animations
 
-> A 90-second looping animation comparing explicit chain-of-thought reasoning (left) with latent reasoning in Coconut style (right). Two identical networks solve the same maze. The run is simulated and illustrative.
+> Short looping animations that explain how AI language models work, each in English, Danish and Persian. Every page declares WebMCP tools; use them instead of clicking the canvas.
+
+## Explanations
+
+- Chain-of-thought vs latent reasoning: `/` (English), `/da/` (Danish), `/fa/` (Persian). A 90-second animation: two identical networks solve the same maze, the left by writing its reasoning as tokens, the right by feeding its hidden state straight back in (Coconut style). The run is simulated and illustrative.
+- Dense vs mixture of experts: `/dense-vs-moe/` (English), `/da/dense-vs-moe/` (Danish), `/fa/dense-vs-moe/` (Persian). A 38-second animation: a dense model uses all of its parts for every token, a mixture-of-experts (MoE) model picks 8 of 256 experts. It shows memory, reading speed, writing speed and the time for a whole job. The numbers are from one test by Joshua Warren: https://joshuawarren.com/blog/dense-vs-moe-head-to-head-selfforge/
 
 ## WebMCP tools
 
-The pages `/` (English), `/da/` (Danish) and `/fa/` (Persian) each declare the same WebMCP tools through `document.modelContext.registerTool`. Use them instead of clicking the canvas.
+Each page declares its tools through `document.modelContext.registerTool`.
+
+On every page:
 
 - `describe`: what the page shows, its scenes in order, and the current playback state.
-- `get_state`: the current time, scene, play state, speed, labels and maze difficulty.
+- `get_state`: the current time, scene, play state and speed (plus labels and maze difficulty on the first explanation).
 - `play`: start or resume the animation.
 - `pause`: pause the animation.
-- `seek_scene`: jump to a scene by id (problem, inside, bottleneck, continuous, comparison, exploration, answer, conclusion).
+- `seek_scene`: jump to a scene by id. Chain-of-thought vs latent reasoning: problem, inside, bottleneck, continuous, comparison, exploration, answer, conclusion. Dense vs mixture of experts: parts, memory, reading, writing, checking, whole.
 - `set_speed`: set the playback speed to 0.25, 0.5, 1 or 2.
+
+Only on chain-of-thought vs latent reasoning (`/`, `/da/`, `/fa/`):
+
 - `set_difficulty`: run both networks on a simple, medium or complex maze.
 - `set_labels`: show or hide the text labels.

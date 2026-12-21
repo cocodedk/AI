@@ -1,6 +1,6 @@
 # Contributing to AI
 
-Thanks for helping. This project is a small animation that compares explicit chain-of-thought with latent reasoning. It is written in TypeScript with Vite, and tested with Vitest.
+Thanks for helping. This project is a small site of short animations that explain how AI language models work. It is written in TypeScript with Vite, and tested with Vitest.
 
 ## Local Setup
 1. Install Node.js 22 (22.12 or newer), 24, or 26 and newer, which comes with npm.
@@ -33,8 +33,8 @@ npm run coverage     # tests with a coverage report
 ## Coding Style
 - TypeScript in strict mode. Unused variables and parameters are errors.
 - Keep files small and focused, under 200 lines.
-- A number or string that means something (a limit, a colour, a timing) is a named constant in `src/constants/`, not a literal in the code.
-- Keep the animation deterministic: use the seeded random numbers from `createRng` in `src/rng.ts`, never `Math.random`.
+- A number or string that means something (a limit, a colour, a timing) is a named constant in a `constants/` folder (`src/shared/constants/`, or the explanation's own), not a literal in the code.
+- Keep the animation deterministic: use the seeded random numbers from `createRng` in `src/shared/rng.ts`, never `Math.random`.
 
 ## Branches and Commits
 Never commit directly to `main`. Open a pull request from a branch whose prefix matches the Conventional Commit type of the PR. Branch names are kebab-case.

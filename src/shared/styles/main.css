@@ -10,7 +10,9 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
-#stage { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
+#stage { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; }
+/* A stage the visitor can drag to pan. */
+#stage.pannable { cursor: grab; touch-action: none; }
 #stage.dragging { cursor: grabbing; }
 
 .bar {
@@ -68,3 +70,20 @@ body:not(:has(.bar:not(.idle))) :is(.intro, footer:not(:focus-within, :hover)) {
 [dir='rtl'] .bar { direction: ltr; }
 [dir='rtl'] .info, [dir='rtl'] .bar button, [dir='rtl'] .bar .time { font-family: Vazirmatn, Inter, sans-serif; }
 [dir='rtl'] .bar .time { direction: rtl; unicode-bidi: isolate; }
+
+/* The list of explanations, above the control bar. */
+.menu {
+  position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 2;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px; max-width: calc(100vw - 16px);
+  background: rgba(10, 16, 28, 0.96); border: 1px solid var(--line); border-radius: 12px;
+}
+.menu[hidden] { display: none; }
+.menu a {
+  display: flex; flex-direction: column; gap: 4px; width: 220px; padding: 8px; border: 1px solid transparent; border-radius: 8px;
+  font: 500 14px Inter, Vazirmatn, sans-serif; color: var(--text); text-decoration: none;
+}
+.menu a:hover { border-color: var(--line); }
+.menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.menu a[aria-current='page'] { border-color: var(--accent); background: #13233a; }
+.menu img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 6px; background: var(--bg); }
+.menu small { color: var(--muted); }

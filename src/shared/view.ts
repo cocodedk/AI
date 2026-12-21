@@ -1,10 +1,13 @@
-import { STAGE_H, STAGE_W } from './constants/stage';
+import { HALF_W, STAGE_H, STAGE_W } from './constants/stage';
 
 export interface Camera {
   x: number;
   y: number;
   zoom: number;
 }
+
+/** The whole stage, centred. */
+export const WIDE_CAMERA: Camera = { x: HALF_W, y: STAGE_H / 2, zoom: 1 };
 
 /** Maps the 16:9 stage into the canvas (letterboxed) and applies the camera. */
 export interface View {

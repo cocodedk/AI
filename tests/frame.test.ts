@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LOOP_SECONDS, RUN_END, SCENES } from '../src/explanations/reasoning/constants/timing';
 import { LATENT_CYCLES } from '../src/explanations/reasoning/constants/sim';
 import { buildFrame } from '../src/explanations/reasoning/frame/model';
-import { stepTarget } from '../src/explanations/reasoning/frame/timeline';
+import { timelineOf } from '../src/shared/timeline';
 import { createRun } from '../src/explanations/reasoning/sim/run';
 
 const run = createRun('medium');
@@ -50,6 +50,7 @@ describe('frame model', () => {
   });
 
   it('steps to neighbouring scene starts and wraps', () => {
+    const { stepTarget } = timelineOf(SCENES, LOOP_SECONDS);
     expect(stepTarget(SCENES[2].start + 1, 1)).toBe(SCENES[3].start);
     expect(stepTarget(SCENES[2].start + 1, -1)).toBe(SCENES[1].start);
     expect(stepTarget(SCENES[7].start + 1, 1)).toBe(0);

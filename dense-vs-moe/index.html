@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- SEO keywords:
+         primary:   dense vs mixture of experts
+         secondary: MoE model, dense model, how fast is a language model
+         intent:    informational
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dense vs Mixture of Experts (MoE), Animated · Cocode</title>
+    <meta name="description" content="A dense language model uses all of its parts for every piece of a word; a mixture-of-experts (MoE) model picks a few. See what that means for memory, speed and the whole job." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ai.cocode.dk/dense-vs-moe/" />
+    <link rel="alternate" hreflang="en" href="https://ai.cocode.dk/dense-vs-moe/" />
+    <link rel="alternate" hreflang="da" href="https://ai.cocode.dk/da/dense-vs-moe/" />
+    <link rel="alternate" hreflang="fa" href="https://ai.cocode.dk/fa/dense-vs-moe/" />
+    <link rel="alternate" hreflang="x-default" href="https://ai.cocode.dk/dense-vs-moe/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cocode" />
+    <meta property="og:title" content="Dense vs mixture of experts" />
+    <meta property="og:description" content="A dense language model uses all of its parts for every piece of a word; a mixture-of-experts (MoE) model picks a few. See what that means for memory, speed and the whole job." />
+    <meta property="og:url" content="https://ai.cocode.dk/dense-vs-moe/" />
+    <meta property="og:image" content="https://ai.cocode.dk/dense-vs-moe/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two grids of small squares: all lit on the left, a few lit on the right,." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="da_DK" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dense vs mixture of experts" />
+    <meta name="twitter:description" content="A dense language model uses all of its parts for every piece of a word; a mixture-of-experts (MoE) model picks a few. See what that means for memory, speed and the whole job." />
+    <meta name="twitter:image" content="https://ai.cocode.dk/dense-vs-moe/og.png" />
+    <meta name="twitter:image:alt" content="Two grids of small squares: all lit on the left, a few lit on the right,." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Dense vs mixture of experts",
+  "description": "A dense language model uses all of its parts for every piece of a word; a mixture-of-experts (MoE) model picks a few. See what that means for memory, speed and the whole job.",
+  "url": "https://ai.cocode.dk/dense-vs-moe/",
+  "inLanguage": "en",
+  "learningResourceType": "Animation",
+  "isAccessibleForFree": true,
+  "image": "https://ai.cocode.dk/dense-vs-moe/og.png",
+  "author": {
+    "@type": "Person",
+    "name": "Babak Bandpey",
+    "url": "https://cocode.dk",
+    "sameAs": [
+      "https://linkedin.com/in/babakbandpey",
+      "https://github.com/cocodedk"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cocode",
+    "url": "https://cocode.dk"
+  },
+  "isBasedOn": "https://github.com/cocodedk/AI",
+  "citation": "https://joshuawarren.com/blog/dense-vs-moe-head-to-head-selfforge/"
+}
+    </script>
+  </head>
+  <body>
+    <main>
+      <div class="intro">
+        <h1>Dense vs mixture of experts</h1>
+        <p>A 38-second animation of two kinds of language model: one uses all of its parts for every piece of a word, the other picks a few. The numbers are from one test by Joshua Warren.</p>
+      </div>
+      <canvas id="stage" aria-label="Animation: a dense model on the left lights all of its parts, a mixture-of-experts model on the right lights a few"></canvas>
+    </main>
+    <footer>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></footer>
+    <div id="ui"></div>
+    <script type="module" src="/src/explanations/dense-vs-moe/main.ts"></script>
+  </body>
+</html>

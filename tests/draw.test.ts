@@ -2,32 +2,12 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { STATE_POINTS_REDUCED } from '../src/explanations/reasoning/constants/sim';
 import { LOOP_SECONDS } from '../src/explanations/reasoning/constants/timing';
 import { buildFrame } from '../src/explanations/reasoning/frame/model';
+import { fakeContext } from './fakeContext';
 import { createRun } from '../src/explanations/reasoning/sim/run';
 
 /** Every second of the loop is painted: half-second steps timed out under coverage. */
 const DRAW_STEP_SECONDS = 1;
 
-/** A 2D context that accepts every call and counts them, so the draw code runs without a browser. */
-function fakeContext(width: number, height: number) {
-  let calls = 0;
-  const canvas = { width, height };
-  const target: Record<string | symbol, unknown> = { canvas };
-  const ctx = new Proxy(target, {
-    get(t, key) {
-      if (key in t) return t[key];
-      if (key === 'measureText') return (s: string) => ({ width: s.length * 10 });
-      if (key === 'createRadialGradient' || key === 'createLinearGradient') return () => ({ addColorStop: () => undefined });
-      return () => {
-        calls++;
-      };
-    },
-    set(t, key, value) {
-      t[key] = value;
-      return true;
-    },
-  });
-  return { ctx: ctx as unknown as CanvasRenderingContext2D, calls: () => calls };
-}
 
 beforeAll(() => {
   (globalThis as unknown as { document: unknown }).document = {

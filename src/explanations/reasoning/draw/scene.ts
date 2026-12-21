@@ -1,3 +1,4 @@
+import { backdrop, fadeToBackground } from '../../../shared/backdrop';
 import { COLOR } from '../../../shared/constants/colors';
 import { HALF_W, MAZE_SMALL, STAGE_H } from '../constants/layout';
 import type { Frame } from '../frame/types';
@@ -22,18 +23,6 @@ export interface DrawOptions {
 
 let cloud: ReturnType<typeof buildCloud> | null = null;
 let cloudPoints = 0;
-
-function backdrop(ctx: CanvasRenderingContext2D, w: number, h: number): void {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = COLOR.background;
-  ctx.fillRect(0, 0, w, h);
-  const g = ctx.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max(w, h) * 0.7);
-  g.addColorStop(0, `${COLOR.inactive}59`);
-  g.addColorStop(1, `${COLOR.background}00`);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-}
 
 /** Paints one frame. Everything it shows comes from the frame and the run; nothing is remembered between calls. */
 export function drawFrame(ctx: CanvasRenderingContext2D, v: View, frame: Frame, run: Run, points: number, opt: DrawOptions): void {
@@ -71,10 +60,5 @@ export function drawFrame(ctx: CanvasRenderingContext2D, v: View, frame: Frame, 
   if (opt.labels) for (const l of frame.labels) drawLabel(p, l);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (opt.labels) drawPinned(ctx, v, frame.labels, opt.hintY);
-  if (frame.fade < 1) {
-    ctx.globalAlpha = 1 - frame.fade;
-    ctx.fillStyle = COLOR.background;
-    ctx.fillRect(0, 0, width, height);
-  }
-  ctx.globalAlpha = 1;
+  fadeToBackground(ctx, frame.fade);
 }
