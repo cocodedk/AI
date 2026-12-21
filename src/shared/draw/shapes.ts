@@ -1,7 +1,23 @@
+import { LATIN_FONT, RTL, TEXT_FONT } from '../i18n';
 import { DIAMOND, UNDERLINE_END_ALPHA, UNDERLINE_INNER, UNDERLINE_SPACING } from '../constants/ornament';
 
 export type Ctx = CanvasRenderingContext2D;
 export type Points = readonly (readonly [number, number])[];
+
+export const BOLD = 600;
+export const REGULAR = 400;
+
+/** Centred text. Numbers are always drawn left to right, words in the page's direction. */
+export function text(ctx: Ctx, s: string, x: number, y: number, size: number, weight: number, color: string, alpha: number, words = true): void {
+  if (alpha <= 0) return;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.font = `${weight} ${size}px ${words ? TEXT_FONT : LATIN_FONT}`;
+  ctx.direction = words && RTL ? 'rtl' : 'ltr';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(s, x, y);
+}
 
 /** A #RRGGBB colour with an alpha, as #RRGGBBAA. */
 export function withAlpha(color: string, alpha: number): string {

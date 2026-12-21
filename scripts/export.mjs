@@ -9,6 +9,7 @@ import { preview } from 'vite';
 const PAGES = {
   reasoning: { path: '/', seconds: 90, ogSeconds: 87 },
   'dense-vs-moe': { path: '/dense-vs-moe/', seconds: 45, ogSeconds: 21 },
+  abliteration: { path: '/abliteration/', seconds: 44, ogSeconds: 14 },
 };
 const PORT = 4179;
 const FRAMES_DIR = 'frames';

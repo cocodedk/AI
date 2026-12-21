@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <!-- SEO keywords:
+         primary:   abliteration
+         secondary: afvisningsretning, ucensureret model, hvordan en sprogmodel afviser
+         intent:    informational
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abliteration: at fjerne en models afvisninger, animeret · Cocode</title>
+    <meta name="description" content="Abliteration fjerner én retning fra en sprogmodels indre aktivitet, og modellen holder op med at afvise forespørgsler. Se, hvordan det virker, og hvad det viser om sikkerhedstræning." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ai.cocode.dk/da/abliteration/" />
+    <link rel="alternate" hreflang="en" href="https://ai.cocode.dk/abliteration/" />
+    <link rel="alternate" hreflang="da" href="https://ai.cocode.dk/da/abliteration/" />
+    <link rel="alternate" hreflang="fa" href="https://ai.cocode.dk/fa/abliteration/" />
+    <link rel="alternate" hreflang="x-default" href="https://ai.cocode.dk/abliteration/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cocode" />
+    <meta property="og:title" content="Abliteration: at fjerne en models afvisninger" />
+    <meta property="og:description" content="Abliteration fjerner én retning fra en sprogmodels indre aktivitet, og modellen holder op med at afvise forespørgsler. Se, hvordan det virker, og hvad det viser om sikkerhedstræning." />
+    <meta property="og:url" content="https://ai.cocode.dk/da/abliteration/" />
+    <meta property="og:image" content="https://ai.cocode.dk/abliteration/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="To grupper af prikker forbundet af en rød pil, afvisningsretningen; til højre modellens svar." />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abliteration: at fjerne en models afvisninger" />
+    <meta name="twitter:description" content="Abliteration fjerner én retning fra en sprogmodels indre aktivitet, og modellen holder op med at afvise forespørgsler. Se, hvordan det virker, og hvad det viser om sikkerhedstræning." />
+    <meta name="twitter:image" content="https://ai.cocode.dk/abliteration/og.png" />
+    <meta name="twitter:image:alt" content="To grupper af prikker forbundet af en rød pil, afvisningsretningen; til højre modellens svar." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Abliteration: at fjerne en models afvisninger",
+  "description": "Abliteration fjerner én retning fra en sprogmodels indre aktivitet, og modellen holder op med at afvise forespørgsler. Se, hvordan det virker, og hvad det viser om sikkerhedstræning.",
+  "url": "https://ai.cocode.dk/da/abliteration/",
+  "inLanguage": "da",
+  "learningResourceType": "Animation",
+  "isAccessibleForFree": true,
+  "image": "https://ai.cocode.dk/abliteration/og.png",
+  "author": {
+    "@type": "Person",
+    "name": "Babak Bandpey",
+    "url": "https://cocode.dk",
+    "sameAs": [
+      "https://linkedin.com/in/babakbandpey",
+      "https://github.com/cocodedk"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cocode",
+    "url": "https://cocode.dk"
+  },
+  "isBasedOn": "https://github.com/cocodedk/AI",
+  "citation": ["https://arxiv.org/abs/2406.11717", "https://huggingface.co/blog/mlabonne/abliteration", "https://arxiv.org/abs/2502.17420"]
+}
+    </script>
+  </head>
+  <body>
+    <main>
+      <div class="intro">
+        <h1>Abliteration: at fjerne en models afvisninger</h1>
+        <p>En animation på 44 sekunder om abliteration: at fjerne én retning fra en sprogmodels indre aktivitet, så den holder op med at afvise forespørgsler. Den forklarer idéen ud fra offentliggjort forskning; den er ikke en vejledning i at gøre det.</p>
+      </div>
+      <canvas id="stage" aria-label="Animation: prikker for skadelige og harmløse forespørgsler inde i en sprogmodel, en pil mellem de to grupper og modellens svar til højre"></canvas>
+    </main>
+    <footer>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Lavet af <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></footer>
+    <div id="ui"></div>
+    <script type="module" src="/src/explanations/abliteration/main.ts"></script>
+  </body>
+</html>

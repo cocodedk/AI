@@ -18,5 +18,6 @@ export const da: Common = {
   titles: {
     reasoning: 'Tankekæde vs. latent ræsonnering',
     'dense-vs-moe': 'Tæt model vs. blanding af eksperter',
+    abliteration: 'Abliteration: at fjerne afvisning',
   },
 };

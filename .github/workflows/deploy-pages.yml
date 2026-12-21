@@ -10,6 +10,7 @@ on:
       - 'da/**'
       - 'fa/**'
       - 'dense-vs-moe/**'
+      - 'abliteration/**'
       - 'vite.config.ts'
       - 'tsconfig.json'
       - 'package.json'

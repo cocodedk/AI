@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EXPLANATIONS } from '../src/catalogue';
+import { SCENES as ABL_SCENES } from '../src/explanations/abliteration/constants/timing';
+import { LANGS as ABL } from '../src/explanations/abliteration/i18n';
 import { SCENES as MOE_SCENES } from '../src/explanations/dense-vs-moe/constants/timing';
 import { LANGS as MOE } from '../src/explanations/dense-vs-moe/i18n';
 import { SCENES } from '../src/explanations/reasoning/constants/timing';
@@ -15,7 +17,7 @@ function shape(v: unknown, at = ''): string[] {
 
 describe('languages', () => {
   it('gives Danish and Persian every text English has, with no empty text', () => {
-    for (const texts of [LANGS, MOE, COMMON]) {
+    for (const texts of [LANGS, MOE, ABL, COMMON]) {
       const en = shape(texts.en);
       expect(shape(texts.da)).toEqual(en);
       expect(shape(texts.fa)).toEqual(en);
@@ -28,9 +30,11 @@ describe('languages', () => {
       expect(Object.keys(s.hints)).toEqual(SCENES.map((x) => x.id));
       expect(Object.keys(s.scenes)).toEqual(SCENES.map((x) => x.id));
     }
-    for (const s of Object.values(MOE)) {
-      expect(Object.keys(s.captions)).toEqual(MOE_SCENES.map((x) => x.id));
-      expect(Object.keys(s.scenes)).toEqual(MOE_SCENES.map((x) => x.id));
+    for (const [texts, scenes] of [[MOE, MOE_SCENES], [ABL, ABL_SCENES]] as const) {
+      for (const s of Object.values(texts)) {
+        expect(Object.keys(s.captions)).toEqual(scenes.map((x) => x.id));
+        expect(Object.keys(s.scenes)).toEqual(scenes.map((x) => x.id));
+      }
     }
   });
 
