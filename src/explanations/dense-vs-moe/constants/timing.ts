@@ -32,5 +32,13 @@ export const T = {
 export const JOB_LEAD_SECONDS = 0.8;
 /** How often the working experts change while a model reads, writes or runs a job. */
 export const PICKS_PER_SECOND = 4;
+/** How long the light takes to sweep across the parts when a token arrives. */
+export const SWEEP_SECONDS = 0.22;
+/** How long the closing drawings take to draw themselves. */
+export const FINALE_SECONDS = 0.9;
+/** How brightly the machines stay lit in the closing scene. */
+export const SOFT_LIT_ALPHA = 0.35;
+/** One gentle pulse of the working parts. */
+export const PULSE_SECONDS = 1.6;
 /** Reduced motion shows each scene at this long before its end, when everything in it has settled. */
 export const SETTLED_BEFORE_END_SECONDS = 1.2;
