@@ -1,4 +1,4 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { LAYER_ROWS } from '../constants/layout';
 import type { SideFrame } from '../frame/types';
 import { glow, type Paint } from './context';

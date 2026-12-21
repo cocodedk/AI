@@ -1,7 +1,6 @@
-/** World coordinates: the scene is laid out on a fixed 16:9 stage and scaled to the window. */
-export const STAGE_W = 1920;
-export const STAGE_H = 1080;
-export const HALF_W = STAGE_W / 2;
+import { HALF_W } from '../../../shared/constants/stage';
+
+export { HALF_W, HINT_ABOVE_BAR_PX, HINT_SIZE, HINT_Y, STAGE_H, STAGE_W } from '../../../shared/constants/stage';
 
 /** Horizontal centre of each side: index 0 is explicit (left), 1 is latent (right). */
 export const SIDE_CENTER_X = [HALF_W / 2, HALF_W + HALF_W / 2] as const;
@@ -28,10 +27,6 @@ export const EMBED_DX = -412;
 export const LOOP_Y = 735;
 export const STRIP_Y = 845;
 export const COUNTER_Y = 905;
-/** Scene hints sit at the bottom of the stage in a video export, and just above the control bar on the page. */
-export const HINT_Y = 1040;
-export const HINT_ABOVE_BAR_PX = 96;
-export const HINT_SIZE = 28;
 export const TOKEN_TILE = 34;
 
 /** Maze, small above each network; larger in the centre at the start and in the foreground in scene 6. */

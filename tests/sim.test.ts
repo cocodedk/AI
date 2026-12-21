@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { DEAD_END_TOKEN, DEMO_SEED, GOAL_TOKEN, LATENT_CYCLES, MAZE_SIZE } from '../src/constants/sim';
-import { createRng } from '../src/rng';
-import { generateMaze, route } from '../src/sim/maze';
-import { allTokens, explicitRun, latentBranches, support } from '../src/sim/reasoning';
+import { DEAD_END_TOKEN, DEMO_SEED, GOAL_TOKEN, LATENT_CYCLES, MAZE_SIZE } from '../src/explanations/reasoning/constants/sim';
+import { createRng } from '../src/shared/rng';
+import { generateMaze, route } from '../src/explanations/reasoning/sim/maze';
+import { allTokens, explicitRun, latentBranches, support } from '../src/explanations/reasoning/sim/reasoning';
 
 describe('simulation', () => {
   it('repeats the same random sequence for the same seed', () => {

@@ -1,4 +1,4 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { HALF_W, NETWORK_Y } from '../constants/layout';
 import type { Frame } from '../frame/types';
 import { glow, type Paint } from './context';

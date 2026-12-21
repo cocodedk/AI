@@ -1,8 +1,8 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { RTL, TEXT_FONT } from '../i18n';
 import type { Label } from '../frame/types';
 import type { Paint } from './context';
-import { type View, worldToScreen } from './view';
+import { type View, worldToScreen } from '../../../shared/view';
 
 const ZOOM_DAMPING = 0.6;
 

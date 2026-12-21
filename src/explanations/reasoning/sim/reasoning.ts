@@ -1,5 +1,5 @@
 import { DEAD_END_TOKEN, GOAL_TOKEN, MOVE_TOKEN } from '../constants/sim';
-import { createRng } from '../rng';
+import { createRng } from '../../../shared/rng';
 import { type Maze, shuffled } from './maze';
 
 /** One explored route of the explicit run: the full path from the entrance and the tokens it generated. */

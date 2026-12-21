@@ -4,9 +4,9 @@ export interface Point {
   y: number;
 }
 
-export interface Camera extends Point {
-  zoom: number;
-}
+import type { Camera } from '../../../shared/view';
+
+export type { Camera };
 
 export interface Label extends Point {
   text: string;

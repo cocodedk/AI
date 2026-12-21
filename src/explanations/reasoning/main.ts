@@ -1,11 +1,11 @@
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import { RTL } from './i18n';
-import './styles/main.css';
+import '../../shared/styles/main.css';
 import { HINT_ABOVE_BAR_PX } from './constants/layout';
 import { STATE_POINTS, STATE_POINTS_REDUCED } from './constants/sim';
 import { drawFrame } from './draw/scene';
-import { fitView } from './draw/view';
+import { fitView } from '../../shared/view';
 import { Player } from './player';
 import { mountControls } from './ui/controls';
 import { registerTools } from './webmcp';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SCENES } from '../src/constants/timing';
-import { LANGS } from '../src/i18n';
+import { SCENES } from '../src/explanations/reasoning/constants/timing';
+import { LANGS } from '../src/explanations/reasoning/i18n';
 
 /** Every key path in a strings object, with array lengths, so a missing or extra text shows up by name. */
 function shape(v: unknown, at = ''): string[] {

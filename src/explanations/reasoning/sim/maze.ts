@@ -1,4 +1,4 @@
-import { createRng } from '../rng';
+import { createRng } from '../../../shared/rng';
 
 /** A perfect maze on an n×n grid: exactly one route between any two cells. Cell id = row * n + col. */
 export interface Maze {

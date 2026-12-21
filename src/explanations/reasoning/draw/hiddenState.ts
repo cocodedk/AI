@@ -1,8 +1,8 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { HIDDEN_STATE_RADIUS } from '../constants/layout';
 import { STATE_CLUSTERS } from '../constants/sim';
 import type { HiddenStateFrame } from '../frame/types';
-import { createRng } from '../rng';
+import { createRng } from '../../../shared/rng';
 import { glow, mixColor, type Paint } from './context';
 
 /** Cluster centres in a unit volume: the state is a projection of a high-dimensional vector, not a literal shape. */

@@ -1,4 +1,4 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { HALF_W, MAZE_SMALL, STAGE_H } from '../constants/layout';
 import type { Frame } from '../frame/types';
 import type { Run } from '../sim/run';
@@ -11,7 +11,7 @@ import { drawMaze } from './maze';
 import { drawNetwork } from './network';
 import { drawLabel, drawPinned } from './text';
 import { drawBoundaries, drawTokens } from './tokens';
-import { applyWorld, type View } from './view';
+import { applyWorld, type View } from '../../../shared/view';
 
 export interface DrawOptions {
   labels: boolean;

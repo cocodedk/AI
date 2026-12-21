@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { LOOP_SECONDS, RUN_END, SCENES } from '../src/constants/timing';
-import { LATENT_CYCLES } from '../src/constants/sim';
-import { buildFrame } from '../src/frame/model';
-import { stepTarget } from '../src/frame/timeline';
-import { createRun } from '../src/sim/run';
+import { LOOP_SECONDS, RUN_END, SCENES } from '../src/explanations/reasoning/constants/timing';
+import { LATENT_CYCLES } from '../src/explanations/reasoning/constants/sim';
+import { buildFrame } from '../src/explanations/reasoning/frame/model';
+import { stepTarget } from '../src/explanations/reasoning/frame/timeline';
+import { createRun } from '../src/explanations/reasoning/sim/run';
 
 const run = createRun('medium');
 const STEP = 1 / 30;

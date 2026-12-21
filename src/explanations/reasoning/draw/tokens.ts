@@ -1,4 +1,4 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { CANDIDATE_COUNT, NETWORK_Y, SIDE_CENTER_X, STRIP_Y, TOKEN_TILE } from '../constants/layout';
 import { decodePoint, embedPoint } from '../frame/paths';
 import type { SideFrame } from '../frame/types';

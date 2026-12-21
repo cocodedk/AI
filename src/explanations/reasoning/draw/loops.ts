@@ -1,4 +1,4 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { TOKEN_TILE } from '../constants/layout';
 import { explicitLoop, latentLoop, pointOnCubic, pointOnPolyline } from '../frame/paths';
 import { circulationIn } from '../frame/sides';

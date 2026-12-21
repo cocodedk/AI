@@ -1,4 +1,4 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { LATENT_CYCLES } from '../constants/sim';
 import type { MazePlacement } from '../frame/types';
 import { cellCol, cellRow, type Maze } from '../sim/maze';

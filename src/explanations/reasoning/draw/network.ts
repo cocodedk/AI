@@ -1,4 +1,4 @@
-import { COLOR } from '../constants/colors';
+import { COLOR } from '../../../shared/constants/colors';
 import { LAYER_COLS, LAYER_COUNT, LAYER_DEPTH, LAYER_HEIGHT, LAYER_ROWS, LAYER_SKEW, NETWORK_Y } from '../constants/layout';
 import { layerX } from '../frame/paths';
 import type { SideFrame } from '../frame/types';

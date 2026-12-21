@@ -1,5 +1,10 @@
-import { STAGE_H, STAGE_W } from '../constants/layout';
-import type { Camera } from '../frame/types';
+import { STAGE_H, STAGE_W } from './constants/stage';
+
+export interface Camera {
+  x: number;
+  y: number;
+  zoom: number;
+}
 
 /** Maps the 16:9 stage into the canvas (letterboxed) and applies the camera. */
 export interface View {
