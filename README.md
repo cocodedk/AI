@@ -33,7 +33,7 @@ Controls: play/pause (space, when no button has focus), restart, previous/next s
 
 ## Dense vs mixture of experts
 
-A 38-second looping animation with one short caption per scene. A dense model (left) uses all of its parts for every token; a mixture-of-experts model (right) picks 8 of 256 experts. Six scenes show the parts at work, the memory each model needs, reading speed, writing speed, and why a model that writes twice as fast finishes the whole job only 1.19 times sooner: checking the answers takes most of the time.
+A 45-second looping animation with one short caption per scene. A dense model (left) uses all of its parts for every token; a mixture-of-experts model (right) picks 8 of 256 experts. Seven scenes show the parts at work, the memory each model needs, reading speed, writing speed, why a model that writes twice as fast finishes the whole job only 1.19 times sooner (checking the answers takes most of the time), and what each model is for.
 
 The numbers are from one test by Joshua Warren, [Dense vs MoE on Real GPU Work](https://joshuawarren.com/blog/dense-vs-moe-head-to-head-selfforge/) (2026-12-20). The words and drawings are our own; the info panel (the **i** button) gives the rest of the results and the link.
 

@@ -34,3 +34,5 @@ export const NUMBER_SIZE = 72;
 export const UNIT_Y = 822;
 export const UNIT_SIZE = 28;
 export const CAPTION_SIZE = 40;
+/** The last scene's line on what each model is for, where the number was. */
+export const ADVICE_SIZE = 48;

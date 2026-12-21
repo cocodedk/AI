@@ -6,7 +6,7 @@ import { ease, lerp } from '../../shared/timeline';
 import { applyWorld, type View } from '../../shared/view';
 import { MOE, WHOLE_JOB_RATIO } from './constants/facts';
 import {
-  CAPTION_SIZE, GRID_COLS, GRID_PITCH, GRID_SIZE, GRID_SQUARE, GRID_Y, HEADING_SIZE, HEADING_Y, IDLE_ALPHA, LANE_H, LANE_SLOTS, LANE_TILE, LANE_W, LANE_Y,
+  ADVICE_SIZE, CAPTION_SIZE, GRID_COLS, GRID_PITCH, GRID_SIZE, GRID_SQUARE, GRID_Y, HEADING_SIZE, HEADING_Y, IDLE_ALPHA, LANE_H, LANE_SLOTS, LANE_TILE, LANE_W, LANE_Y,
   NUMBER_SIZE, NUMBER_Y, SHARED_DX, SHARED_SQUARE, SIDE_COLOR, TOKEN_FROM_DX, TOKEN_SQUARE, TOKEN_TO_DX, UNIT_SIZE, UNIT_Y,
 } from './constants/layout';
 import { ALL_PARTS, type Frame, type Lane, type SideFrame } from './frame';
@@ -93,6 +93,8 @@ export function drawFrame(ctx: Ctx, v: View, frame: Frame, hintY?: number): void
       text(ctx, s.number.text, SIDE_CENTER_X[side], NUMBER_Y, NUMBER_SIZE, BOLD, SIDE_COLOR[side], s.alpha, false);
       text(ctx, S.units[s.number.unit], SIDE_CENTER_X[side], UNIT_Y, UNIT_SIZE, REGULAR, COLOR.text, s.alpha);
     }
+    text(ctx, S.advice[side][0], SIDE_CENTER_X[side], NUMBER_Y, ADVICE_SIZE, BOLD, SIDE_COLOR[side], frame.advice);
+    text(ctx, S.advice[side][1], SIDE_CENTER_X[side], UNIT_Y, UNIT_SIZE, REGULAR, COLOR.text, frame.advice);
   });
   text(ctx, `${WHOLE_JOB_RATIO}×`, HALF_W, NUMBER_Y, NUMBER_SIZE, BOLD, COLOR.activation, frame.ratio, false);
   text(ctx, S.units.faster, HALF_W, UNIT_Y, UNIT_SIZE, REGULAR, COLOR.text, frame.ratio);

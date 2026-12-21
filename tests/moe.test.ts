@@ -67,6 +67,14 @@ describe('dense vs MoE frame', () => {
     expect(end.sides.map((s) => s.number?.text)).toEqual(['289.7', '243.0']);
   });
 
+  it('ends on what each model is for, with the job cleared away', () => {
+    expect(buildFrame(35).advice).toBe(0);
+    const last = buildFrame(42);
+    expect([last.advice, last.ratio]).toEqual([1, 0]);
+    expect(last.sides.map((s) => [s.lane, s.number, s.litAlpha])).toEqual([[null, null, 0], [null, null, 0]]);
+    expect(buildFrame(37.9).sides[0].alpha).toBeLessThan(0.5);
+  });
+
   it('fades in and out, loops, and holds each scene still for reduced motion', () => {
     expect(buildFrame(0).fade).toBe(0);
     expect(buildFrame(5).fade).toBe(1);
@@ -96,7 +104,7 @@ describe('dense vs MoE page', () => {
     expect(names).toEqual(['describe', 'get_state', 'play', 'pause', 'seek_scene', 'set_speed']);
     const call = (name: string, input?: unknown) => tools.find((t) => t.name === name)!.execute(input);
     expect((await call('describe')).description).toContain(SOURCE_URL);
-    expect(await call('seek_scene', { scene: 'whole' })).toMatchObject({ ok: true, sceneId: 'whole', scene: SCENES.length, loopSeconds: LOOP_SECONDS });
+    expect(await call('seek_scene', { scene: 'use' })).toMatchObject({ ok: true, sceneId: 'use', scene: SCENES.length, loopSeconds: LOOP_SECONDS });
     expect((await call('seek_scene', { scene: 'maze' })).ok).toBe(false);
     expect(INFO.links).toEqual([[expect.any(String), SOURCE_URL]]);
     expect(explanation('dense-vs-moe')).toMatchObject({ slug: 'dense-vs-moe/', seconds: LOOP_SECONDS });
