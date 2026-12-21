@@ -8,7 +8,8 @@ Each explanation is a short looping animation, in English, Danish and Persian.
 
 | Explanation | English | Dansk | فارسی |
 |---|---|---|---|
-| Chain-of-thought vs latent reasoning | [ai.cocode.dk](https://ai.cocode.dk/) | [/da/](https://ai.cocode.dk/da/) | [/fa/](https://ai.cocode.dk/fa/) |
+| Introduction | [ai.cocode.dk](https://ai.cocode.dk/) | [/da/](https://ai.cocode.dk/da/) | [/fa/](https://ai.cocode.dk/fa/) |
+| Chain-of-thought vs latent reasoning | [/reasoning/](https://ai.cocode.dk/reasoning/) | [/da/reasoning/](https://ai.cocode.dk/da/reasoning/) | [/fa/reasoning/](https://ai.cocode.dk/fa/reasoning/) |
 | Dense vs mixture of experts | [/dense-vs-moe/](https://ai.cocode.dk/dense-vs-moe/) | [/da/dense-vs-moe/](https://ai.cocode.dk/da/dense-vs-moe/) | [/fa/dense-vs-moe/](https://ai.cocode.dk/fa/dense-vs-moe/) |
 | Abliteration | [/abliteration/](https://ai.cocode.dk/abliteration/) | [/da/abliteration/](https://ai.cocode.dk/da/abliteration/) | [/fa/abliteration/](https://ai.cocode.dk/fa/abliteration/) |
 
@@ -63,7 +64,8 @@ npx playwright install chromium   # once: the browser that renders the frames
 npm run build
 npm run export            # 1920×1080, 30 fps
 npm run export -- --4k --fps 60
-npm run export -- --og     # the 1200×630 social card, public/og.png
+npm run export -- --og     # the first explanation's 1200×630 social card, public/reasoning/og.png
+npm run export -- --page home --og            # the introduction's social card, public/og.png
 npm run export -- --page dense-vs-moe         # the second explanation's video
 npm run export -- --page dense-vs-moe --og    # its social card, public/dense-vs-moe/og.png
 npm run export -- --page abliteration --og    # the third explanation's social card, public/abliteration/og.png

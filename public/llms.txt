@@ -4,7 +4,8 @@
 
 ## Explanations
 
-- Chain-of-thought vs latent reasoning: `/` (English), `/da/` (Danish), `/fa/` (Persian). A 90-second animation: two identical networks solve the same maze, the left by writing its reasoning as tokens, the right by feeding its hidden state straight back in (Coconut style). The run is simulated and illustrative.
+- Introduction: `/` (English), `/da/` (Danish), `/fa/` (Persian). What the site is, with a link to each explanation.
+- Chain-of-thought vs latent reasoning: `/reasoning/` (English), `/da/reasoning/` (Danish), `/fa/reasoning/` (Persian). A 90-second animation: two identical networks solve the same maze, the left by writing its reasoning as tokens, the right by feeding its hidden state straight back in (Coconut style). The run is simulated and illustrative.
 - Dense vs mixture of experts: `/dense-vs-moe/` (English), `/da/dense-vs-moe/` (Danish), `/fa/dense-vs-moe/` (Persian). A 45-second animation: a dense model uses all of its parts for every token, a mixture-of-experts (MoE) model picks 8 of 256 experts. It shows memory, reading speed, writing speed, the time for a whole job, and what each model is for. The numbers are from one test by Joshua Warren: https://joshuawarren.com/blog/dense-vs-moe-head-to-head-selfforge/
 - Abliteration: `/abliteration/` (English), `/da/abliteration/` (Danish), `/fa/abliteration/` (Persian). A 44-second animation: dots stand for requests inside a language model; harmful and harmless requests form two groups, and the step between them is the refusal direction. It shows that direction removed (the model stops refusing), added (it refuses harmless requests) and written into the model, and what that means. It explains the idea from published research and is not a guide to doing it.
 
@@ -12,7 +13,12 @@
 
 Each page declares its tools through `document.modelContext.registerTool`.
 
-On every page:
+On the introduction (`/`, `/da/`, `/fa/`):
+
+- `describe`: what the site is and what the page holds.
+- `list_explanations`: every explanation's id, title, address and length in seconds.
+
+On every explanation's page:
 
 - `describe`: what the page shows, its scenes in order, and the current playback state.
 - `get_state`: the current time, scene, play state and speed (plus labels and maze difficulty on the first explanation).
@@ -21,7 +27,7 @@ On every page:
 - `seek_scene`: jump to a scene by id. Chain-of-thought vs latent reasoning: problem, inside, bottleneck, continuous, comparison, exploration, answer, conclusion. Dense vs mixture of experts: parts, memory, reading, writing, checking, whole, use.
 - `set_speed`: set the playback speed to 0.25, 0.5, 1 or 2.
 
-Only on chain-of-thought vs latent reasoning (`/`, `/da/`, `/fa/`):
+Only on chain-of-thought vs latent reasoning (`/reasoning/`, `/da/reasoning/`, `/fa/reasoning/`):
 
 - `set_difficulty`: run both networks on a simple, medium or complex maze.
 - `set_labels`: show or hide the text labels.

@@ -9,6 +9,7 @@ on:
       - 'index.html'
       - 'da/**'
       - 'fa/**'
+      - 'reasoning/**'
       - 'dense-vs-moe/**'
       - 'abliteration/**'
       - 'vite.config.ts'

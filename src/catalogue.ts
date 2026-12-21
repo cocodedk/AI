@@ -7,7 +7,7 @@ export type ExplanationId = keyof Common['titles'];
 
 /** Every explanation on the site: its address under a language root, and its length. */
 export const EXPLANATIONS: readonly { id: ExplanationId; slug: string; seconds: number }[] = [
-  { id: 'reasoning', slug: '', seconds: REASONING_SECONDS },
+  { id: 'reasoning', slug: 'reasoning/', seconds: REASONING_SECONDS },
   { id: 'dense-vs-moe', slug: 'dense-vs-moe/', seconds: MOE_SECONDS },
   { id: 'abliteration', slug: 'abliteration/', seconds: ABLITERATION_SECONDS },
 ];

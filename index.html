@@ -2,14 +2,14 @@
 <html lang="en">
   <head>
     <!-- SEO keywords:
-         primary:   chain-of-thought vs latent reasoning
-         secondary: latent reasoning, Coconut chain of continuous thought, how AI reasons
+         primary:   how AI language models work
+         secondary: AI explained, language model animation, chain-of-thought, mixture of experts, abliteration
          intent:    informational
     -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chain-of-Thought vs Latent Reasoning, Animated · Cocode</title>
-    <meta name="description" content="See two identical neural networks solve the same maze: one reasons in words (chain-of-thought), the other in vectors (latent reasoning). Press play to compare." />
+    <title>How AI Language Models Work, in Short Animations · Cocode</title>
+    <meta name="description" content="Short animations that show how AI language models work: how they reason, how they are built and why they refuse. Each one takes under two minutes." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://ai.cocode.dk/" />
     <link rel="alternate" hreflang="en" href="https://ai.cocode.dk/" />
@@ -19,31 +19,29 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cocode" />
-    <meta property="og:title" content="Chain-of-thought vs latent reasoning" />
-    <meta property="og:description" content="See two identical neural networks solve the same maze: one reasons in words (chain-of-thought), the other in vectors (latent reasoning). Press play to compare." />
+    <meta property="og:title" content="How AI language models work, in short animations" />
+    <meta property="og:description" content="Short animations that show how AI language models work: how they reason, how they are built and why they refuse. Each one takes under two minutes." />
     <meta property="og:url" content="https://ai.cocode.dk/" />
     <meta property="og:image" content="https://ai.cocode.dk/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The two networks side by side: tokens on the left, a red loop of vectors on the right." />
+    <meta property="og:image:alt" content="Three short animations about AI language models: reasoning, dense and mixture-of-experts models, and abliteration." />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="da_DK" />
     <meta property="og:locale:alternate" content="fa_IR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Chain-of-thought vs latent reasoning" />
-    <meta name="twitter:description" content="See two identical neural networks solve the same maze: one reasons in words (chain-of-thought), the other in vectors (latent reasoning). Press play to compare." />
+    <meta name="twitter:title" content="How AI language models work, in short animations" />
+    <meta name="twitter:description" content="Short animations that show how AI language models work: how they reason, how they are built and why they refuse. Each one takes under two minutes." />
     <meta name="twitter:image" content="https://ai.cocode.dk/og.png" />
-    <meta name="twitter:image:alt" content="The two networks side by side: tokens on the left, a red loop of vectors on the right." />
+    <meta name="twitter:image:alt" content="Three short animations about AI language models: reasoning, dense and mixture-of-experts models, and abliteration." />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LearningResource",
-  "name": "Chain-of-thought vs latent reasoning",
-  "description": "See two identical neural networks solve the same maze: one reasons in words (chain-of-thought), the other in vectors (latent reasoning). Press play to compare.",
+  "@type": "WebSite",
+  "name": "AI explained",
+  "description": "Short animations that show how AI language models work: how they reason, how they are built and why they refuse. Each one takes under two minutes.",
   "url": "https://ai.cocode.dk/",
   "inLanguage": "en",
-  "learningResourceType": "Animation",
-  "isAccessibleForFree": true,
   "image": "https://ai.cocode.dk/og.png",
   "author": {
     "@type": "Person",
@@ -59,20 +57,62 @@
     "name": "Cocode",
     "url": "https://cocode.dk"
   },
-  "isBasedOn": "https://github.com/cocodedk/AI"
+  "hasPart": [
+    {
+      "@type": "LearningResource",
+      "name": "Chain-of-thought vs latent reasoning",
+      "url": "https://ai.cocode.dk/reasoning/"
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Dense vs mixture of experts",
+      "url": "https://ai.cocode.dk/dense-vs-moe/"
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Abliteration: removing refusal",
+      "url": "https://ai.cocode.dk/abliteration/"
+    }
+  ]
 }
     </script>
   </head>
   <body>
+    <header>
+      <a class="brand" href="/">AI explained</a>
+      <nav aria-label="Languages"><a href="/" lang="en" hreflang="en" aria-current="page">English</a><a href="/da/" lang="da" hreflang="da">Dansk</a><a href="/fa/" lang="fa" hreflang="fa">فارسی</a></nav>
+    </header>
     <main>
-      <div class="intro">
-        <h1>Chain-of-thought vs latent reasoning</h1>
-        <p>A 90-second animation of one language model solving a maze in two ways. On the left it writes each step down as a token, a small piece of text (chain-of-thought). On the right it keeps its thinking as numbers and writes nothing until the answer (latent reasoning, as in the Coconut research).</p>
-      </div>
-      <canvas id="stage" aria-label="Animation: the same network reasons in tokens on the left and in vectors on the right"></canvas>
+      <h1>How AI language models work, in short animations</h1>
+      <p class="lead">Each explanation is one looping animation with a short caption for every scene. None takes longer than 90 seconds. Pick one.</p>
+      <ul class="cards" aria-label="Explanations">
+        <li>
+          <a class="card" href="/reasoning/">
+            <img src="/reasoning/og.png" alt="" width="1200" height="630" loading="eager" fetchpriority="high" />
+            <h2>Chain-of-thought vs latent reasoning</h2>
+            <p>Two identical networks solve the same maze. One reasons in words, the other in numbers.</p>
+            <small>90 seconds</small>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/dense-vs-moe/">
+            <img src="/dense-vs-moe/og.png" alt="" width="1200" height="630" loading="lazy" />
+            <h2>Dense vs mixture of experts</h2>
+            <p>One model uses all of its parts for every piece of a word. The other picks a few. See what that does to memory and speed.</p>
+            <small>45 seconds</small>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/abliteration/">
+            <img src="/abliteration/og.png" alt="" width="1200" height="630" loading="lazy" />
+            <h2>Abliteration: removing refusal</h2>
+            <p>One direction inside a model decides whether it refuses a request. See what happens when it is removed.</p>
+            <small>44 seconds</small>
+          </a>
+        </li>
+      </ul>
     </main>
-    <footer>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></footer>
-    <div id="ui"></div>
-    <script type="module" src="/src/explanations/reasoning/main.ts"></script>
+    <footer><p>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></p></footer>
+    <script type="module" src="/src/home/main.ts"></script>
   </body>
 </html>

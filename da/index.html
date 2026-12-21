@@ -2,14 +2,14 @@
 <html lang="da">
   <head>
     <!-- SEO keywords:
-         primary:   tankekæde vs. latent ræsonnering
-         secondary: latent ræsonnering, Coconut, hvordan AI ræsonnerer
+         primary:   sådan virker AI-sprogmodeller
+         secondary: AI forklaret, animation af sprogmodel, tankekæde, blanding af eksperter, abliteration
          intent:    informational
     -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tankekæde vs. latent ræsonnering, animeret · Cocode</title>
-    <meta name="description" content="Se to ens neurale netværk løse den samme labyrint: det ene ræsonnerer i ord (tankekæde), det andet i vektorer (latent ræsonnering). Tryk på afspil og sammenlign." />
+    <title>Sådan virker AI-sprogmodeller, i korte animationer · Cocode</title>
+    <meta name="description" content="Korte animationer, der viser, hvordan AI-sprogmodeller virker: hvordan de ræsonnerer, hvordan de er bygget, og hvorfor de afviser. Vælg en, og tryk på afspil." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://ai.cocode.dk/da/" />
     <link rel="alternate" hreflang="en" href="https://ai.cocode.dk/" />
@@ -19,31 +19,29 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cocode" />
-    <meta property="og:title" content="Tankekæde vs. latent ræsonnering" />
-    <meta property="og:description" content="Se to ens neurale netværk løse den samme labyrint: det ene ræsonnerer i ord (tankekæde), det andet i vektorer (latent ræsonnering). Tryk på afspil og sammenlign." />
+    <meta property="og:title" content="Sådan virker AI-sprogmodeller, i korte animationer" />
+    <meta property="og:description" content="Korte animationer, der viser, hvordan AI-sprogmodeller virker: hvordan de ræsonnerer, hvordan de er bygget, og hvorfor de afviser. Vælg en, og tryk på afspil." />
     <meta property="og:url" content="https://ai.cocode.dk/da/" />
     <meta property="og:image" content="https://ai.cocode.dk/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="De to netværk side om side: tokens til venstre, en rød løkke af vektorer til højre." />
+    <meta property="og:image:alt" content="Tre korte animationer om AI-sprogmodeller: ræsonnering, tætte modeller og blanding af eksperter, og abliteration." />
     <meta property="og:locale" content="da_DK" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="fa_IR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tankekæde vs. latent ræsonnering" />
-    <meta name="twitter:description" content="Se to ens neurale netværk løse den samme labyrint: det ene ræsonnerer i ord (tankekæde), det andet i vektorer (latent ræsonnering). Tryk på afspil og sammenlign." />
+    <meta name="twitter:title" content="Sådan virker AI-sprogmodeller, i korte animationer" />
+    <meta name="twitter:description" content="Korte animationer, der viser, hvordan AI-sprogmodeller virker: hvordan de ræsonnerer, hvordan de er bygget, og hvorfor de afviser. Vælg en, og tryk på afspil." />
     <meta name="twitter:image" content="https://ai.cocode.dk/og.png" />
-    <meta name="twitter:image:alt" content="De to netværk side om side: tokens til venstre, en rød løkke af vektorer til højre." />
+    <meta name="twitter:image:alt" content="Tre korte animationer om AI-sprogmodeller: ræsonnering, tætte modeller og blanding af eksperter, og abliteration." />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LearningResource",
-  "name": "Tankekæde vs. latent ræsonnering",
-  "description": "Se to ens neurale netværk løse den samme labyrint: det ene ræsonnerer i ord (tankekæde), det andet i vektorer (latent ræsonnering). Tryk på afspil og sammenlign.",
+  "@type": "WebSite",
+  "name": "AI forklaret",
+  "description": "Korte animationer, der viser, hvordan AI-sprogmodeller virker: hvordan de ræsonnerer, hvordan de er bygget, og hvorfor de afviser. Vælg en, og tryk på afspil.",
   "url": "https://ai.cocode.dk/da/",
   "inLanguage": "da",
-  "learningResourceType": "Animation",
-  "isAccessibleForFree": true,
   "image": "https://ai.cocode.dk/og.png",
   "author": {
     "@type": "Person",
@@ -59,20 +57,62 @@
     "name": "Cocode",
     "url": "https://cocode.dk"
   },
-  "isBasedOn": "https://github.com/cocodedk/AI"
+  "hasPart": [
+    {
+      "@type": "LearningResource",
+      "name": "Tankekæde vs. latent ræsonnering",
+      "url": "https://ai.cocode.dk/da/reasoning/"
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Tæt model vs. blanding af eksperter",
+      "url": "https://ai.cocode.dk/da/dense-vs-moe/"
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Abliteration: at fjerne afvisning",
+      "url": "https://ai.cocode.dk/da/abliteration/"
+    }
+  ]
 }
     </script>
   </head>
   <body>
+    <header>
+      <a class="brand" href="/da/">AI forklaret</a>
+      <nav aria-label="Sprog"><a href="/" lang="en" hreflang="en">English</a><a href="/da/" lang="da" hreflang="da" aria-current="page">Dansk</a><a href="/fa/" lang="fa" hreflang="fa">فارسی</a></nav>
+    </header>
     <main>
-      <div class="intro">
-        <h1>Tankekæde vs. latent ræsonnering</h1>
-        <p>En animation på 90 sekunder af én sprogmodel, der løser en labyrint på to måder. Til venstre skriver den hvert skridt ned som et token, et lille stykke tekst (tankekæde). Til højre beholder den sine tanker som tal og skriver intet før svaret (latent ræsonnering, som i forskningen bag Coconut).</p>
-      </div>
-      <canvas id="stage" aria-label="Animation: det samme netværk ræsonnerer i tokens til venstre og i vektorer til højre"></canvas>
+      <h1>Sådan virker AI-sprogmodeller, i korte animationer</h1>
+      <p class="lead">Hver forklaring er én animation i løkke med en kort tekst til hver scene. Ingen varer længere end 90 sekunder. Vælg en.</p>
+      <ul class="cards" aria-label="Forklaringer">
+        <li>
+          <a class="card" href="/da/reasoning/">
+            <img src="/reasoning/og.png" alt="" width="1200" height="630" loading="eager" fetchpriority="high" />
+            <h2>Tankekæde vs. latent ræsonnering</h2>
+            <p>To ens netværk løser den samme labyrint. Det ene ræsonnerer i ord, det andet i tal.</p>
+            <small>90 sekunder</small>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/da/dense-vs-moe/">
+            <img src="/dense-vs-moe/og.png" alt="" width="1200" height="630" loading="lazy" />
+            <h2>Tæt model vs. blanding af eksperter</h2>
+            <p>Én model bruger alle sine dele til hvert stykke af et ord. Den anden vælger nogle få. Se, hvad det gør ved hukommelse og hastighed.</p>
+            <small>45 sekunder</small>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/da/abliteration/">
+            <img src="/abliteration/og.png" alt="" width="1200" height="630" loading="lazy" />
+            <h2>Abliteration: at fjerne afvisning</h2>
+            <p>Én retning inde i en model afgør, om den afviser en forespørgsel. Se, hvad der sker, når den fjernes.</p>
+            <small>44 sekunder</small>
+          </a>
+        </li>
+      </ul>
     </main>
-    <footer>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Lavet af <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></footer>
-    <div id="ui"></div>
-    <script type="module" src="/src/explanations/reasoning/main.ts"></script>
+    <footer><p>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Lavet af <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></p></footer>
+    <script type="module" src="/src/home/main.ts"></script>
   </body>
 </html>
