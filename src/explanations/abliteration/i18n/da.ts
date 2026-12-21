@@ -8,7 +8,7 @@ export const da: Strings = {
     remove: 'Abliteration fjerner den retning. Modellen holder op med at afvise.',
     add: 'Læg retningen til i stedet, og den afviser også harmløse forespørgsler.',
     permanent: 'Skrevet ind i modellen bliver ændringen stående.',
-    meaning: 'En models afvisninger kan hænge på én retning.',
+    meaning: 'En models afvisninger kan afhænge af én retning.',
   },
   scenes: { groups: 'punkter', direction: 'retning', refuse: 'afvisning', remove: 'fjern', add: 'læg til', permanent: 'varigt', meaning: 'betydning' },
   headings: ['Inde i modellen', 'Dens svar'],
@@ -16,7 +16,7 @@ export const da: Strings = {
   requests: ['En harmløs forespørgsel', 'En skadelig forespørgsel'],
   replies: { refuses: 'Afviser', answers: 'Svarer' },
   meaning: [
-    ['Hvad det viser', 'Sikkerhedstræning kan være tynd'],
+    ['Hvad det viser', 'Sikkerhedstræning kan være skrøbelig'],
     ['Hvad det koster', 'Modellen kan blive lidt dårligere'],
   ],
   info: {
