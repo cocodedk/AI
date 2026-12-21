@@ -1,33 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { STATE_POINTS_REDUCED } from '../src/constants/sim';
-import { LOOP_SECONDS } from '../src/constants/timing';
-import { buildFrame } from '../src/frame/model';
-import { createRun } from '../src/sim/run';
+import { STATE_POINTS_REDUCED } from '../src/explanations/reasoning/constants/sim';
+import { LOOP_SECONDS } from '../src/explanations/reasoning/constants/timing';
+import { buildFrame } from '../src/explanations/reasoning/frame/model';
+import { fakeContext } from './fakeContext';
+import { createRun } from '../src/explanations/reasoning/sim/run';
 
 /** Every second of the loop is painted: half-second steps timed out under coverage. */
 const DRAW_STEP_SECONDS = 1;
 
-/** A 2D context that accepts every call and counts them, so the draw code runs without a browser. */
-function fakeContext(width: number, height: number) {
-  let calls = 0;
-  const canvas = { width, height };
-  const target: Record<string | symbol, unknown> = { canvas };
-  const ctx = new Proxy(target, {
-    get(t, key) {
-      if (key in t) return t[key];
-      if (key === 'measureText') return (s: string) => ({ width: s.length * 10 });
-      if (key === 'createRadialGradient' || key === 'createLinearGradient') return () => ({ addColorStop: () => undefined });
-      return () => {
-        calls++;
-      };
-    },
-    set(t, key, value) {
-      t[key] = value;
-      return true;
-    },
-  });
-  return { ctx: ctx as unknown as CanvasRenderingContext2D, calls: () => calls };
-}
 
 beforeAll(() => {
   (globalThis as unknown as { document: unknown }).document = {
@@ -37,8 +17,8 @@ beforeAll(() => {
 
 describe('drawFrame', () => {
   it('paints every second of the loop for each difficulty without throwing', async () => {
-    const { drawFrame } = await import('../src/draw/scene');
-    const { fitView } = await import('../src/draw/view');
+    const { drawFrame } = await import('../src/explanations/reasoning/draw/scene');
+    const { fitView } = await import('../src/shared/view');
     for (const d of ['simple', 'medium', 'complex'] as const) {
       const run = createRun(d);
       const fake = fakeContext(1920, 1080);
@@ -52,7 +32,7 @@ describe('drawFrame', () => {
   });
 
   it('round-trips world and screen coordinates', async () => {
-    const { fitView, screenToWorld, worldToScreen } = await import('../src/draw/view');
+    const { fitView, screenToWorld, worldToScreen } = await import('../src/shared/view');
     const v = fitView(1280, 900, { x: 700, y: 500, zoom: 1.6 });
     const [sx, sy] = worldToScreen(v, 333, 444);
     const [x, y] = screenToWorld(v, sx, sy);

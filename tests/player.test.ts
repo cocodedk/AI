@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { SCENES } from '../src/constants/timing';
-import { Player } from '../src/player';
-import { registerTools } from '../src/webmcp';
+import { SCENES } from '../src/explanations/reasoning/constants/timing';
+import { Player } from '../src/explanations/reasoning/player';
+import { registerTools } from '../src/explanations/reasoning/webmcp';
 
 type Tool = { name: string; execute: (input?: unknown) => Promise<Record<string, unknown>> };
 

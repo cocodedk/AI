@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { SCENES } from '../src/constants/timing';
-import { LANGS } from '../src/i18n';
+import { EXPLANATIONS } from '../src/catalogue';
+import { SCENES as MOE_SCENES } from '../src/explanations/dense-vs-moe/constants/timing';
+import { LANGS as MOE } from '../src/explanations/dense-vs-moe/i18n';
+import { SCENES } from '../src/explanations/reasoning/constants/timing';
+import { LANGS } from '../src/explanations/reasoning/i18n';
+import { COMMON } from '../src/shared/i18n';
 
 /** Every key path in a strings object, with array lengths, so a missing or extra text shows up by name. */
 function shape(v: unknown, at = ''): string[] {
@@ -10,17 +14,27 @@ function shape(v: unknown, at = ''): string[] {
 }
 
 describe('languages', () => {
-  it('gives Danish and Persian every text English has', () => {
-    const en = shape(LANGS.en);
-    expect(shape(LANGS.da)).toEqual(en);
-    expect(shape(LANGS.fa)).toEqual(en);
+  it('gives Danish and Persian every text English has, with no empty text', () => {
+    for (const texts of [LANGS, MOE, COMMON]) {
+      const en = shape(texts.en);
+      expect(shape(texts.da)).toEqual(en);
+      expect(shape(texts.fa)).toEqual(en);
+      expect(JSON.stringify(texts)).not.toMatch(/""/);
+    }
   });
 
-  it('has a hint and a name for every scene, and no empty text', () => {
+  it('has a hint and a name for every scene', () => {
     for (const s of Object.values(LANGS)) {
       expect(Object.keys(s.hints)).toEqual(SCENES.map((x) => x.id));
       expect(Object.keys(s.scenes)).toEqual(SCENES.map((x) => x.id));
-      expect(JSON.stringify(s)).not.toMatch(/""/);
     }
+    for (const s of Object.values(MOE)) {
+      expect(Object.keys(s.captions)).toEqual(MOE_SCENES.map((x) => x.id));
+      expect(Object.keys(s.scenes)).toEqual(MOE_SCENES.map((x) => x.id));
+    }
+  });
+
+  it('has a title for every explanation in the catalogue', () => {
+    for (const s of Object.values(COMMON)) expect(Object.keys(s.titles)).toEqual(EXPLANATIONS.map((e) => e.id));
   });
 });

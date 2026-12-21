@@ -1,0 +1,90 @@
+:root {
+  --bg: #0e1830;
+  --text: #e8edf5;
+  --muted: #8a97ab;
+  --line: #3d5a82;
+  --accent: #82cfff;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+#stage { position: fixed; inset: 0; display: block; width: 100vw; height: 100vh; }
+/* A stage the visitor can drag to pan. */
+#stage.pannable { cursor: grab; touch-action: none; }
+#stage.dragging { cursor: grabbing; }
+
+.bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; padding: 8px 10px;
+  width: max-content; max-width: calc(100vw - 16px);
+  background: rgba(10, 16, 28, 0.86); border: 1px solid var(--line); border-radius: 12px;
+  transition: opacity 0.4s;
+}
+.bar.idle { opacity: 0; pointer-events: none; }
+.bar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+.bar button {
+  font: 500 16px Inter, sans-serif; color: var(--text); background: transparent;
+  border: 1px solid transparent; border-radius: 8px; min-width: 44px; height: 44px; padding: 0 10px; cursor: pointer;
+}
+.bar button:hover { border-color: var(--line); }
+.bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bar button[aria-pressed='true'] { background: #13233a; border-color: var(--accent); }
+.bar .time { font: 500 16px Inter, sans-serif; color: var(--muted); min-width: 128px; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
+
+.intro, footer {
+  position: relative; z-index: 1; max-width: min(380px, 100vw - 28px); margin-inline-start: 14px;
+  font: 400 14px Inter, Vazirmatn, sans-serif; color: var(--muted); transition: opacity 0.4s;
+}
+.intro { pointer-events: none; }
+.intro h1 { font-size: 18px; font-weight: 600; color: var(--text); margin: 14px 0 4px; }
+.intro p { margin: 0; line-height: 1.45; }
+footer a { color: inherit; display: inline-block; line-height: 44px; }
+/* The description and credits show and hide with the control bar, and stay out of a recording. */
+body:not(:has(.bar:not(.idle))) :is(.intro, footer:not(:focus-within, :hover)) { opacity: 0; pointer-events: none; }
+
+.info {
+  position: fixed; top: 0; right: 0; height: 100%; width: min(440px, 100vw); overflow-y: auto;
+  padding: 28px 28px 40px; background: rgba(8, 13, 24, 0.96); border-left: 1px solid var(--line);
+  font-size: 14px; line-height: 1.55; z-index: 2;
+}
+.info[hidden] { display: none; }
+.info h2 { font-size: 18px; margin: 0 0 14px; }
+.info h3 { font-size: 14px; margin: 18px 0 4px; color: var(--accent); }
+.info p { margin: 0 0 8px; color: #c9d3e1; }
+.info a { color: var(--accent); }
+.info .note { margin-top: 20px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
+.info button.close {
+  position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 8px;
+  color: var(--text); background: transparent; border: 1px solid var(--line); cursor: pointer;
+}
+
+.bar a.lang {
+  font: 500 16px Inter, Vazirmatn, sans-serif; color: var(--text); text-decoration: none;
+  border: 1px solid transparent; border-radius: 8px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center;
+}
+.bar a.lang:hover { border-color: var(--line); }
+.bar a.lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Media controls keep their left-to-right order in Persian; the text itself still reads right to left. */
+[dir='rtl'] .bar { direction: ltr; }
+[dir='rtl'] .info, [dir='rtl'] .bar button, [dir='rtl'] .bar .time { font-family: Vazirmatn, Inter, sans-serif; }
+[dir='rtl'] .bar .time { direction: rtl; unicode-bidi: isolate; }
+
+/* The list of explanations, above the control bar. */
+.menu {
+  position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 2;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px; max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 112px); overflow-y: auto;
+  background: rgba(10, 16, 28, 0.96); border: 1px solid var(--line); border-radius: 12px;
+}
+.menu[hidden] { display: none; }
+.menu a {
+  display: flex; flex-direction: column; gap: 4px; width: 220px; padding: 8px; border: 1px solid transparent; border-radius: 8px;
+  font: 500 14px Inter, Vazirmatn, sans-serif; color: var(--text); text-decoration: none;
+}
+.menu a:hover { border-color: var(--line); }
+.menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.menu a[aria-current='page'] { border-color: var(--accent); background: #13233a; }
+.menu img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 6px; background: var(--bg); }
+.menu small { color: var(--muted); }
