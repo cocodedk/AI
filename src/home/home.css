@@ -6,6 +6,9 @@
   --text: #e8edf5;
   --muted: #a9b4c6;
   --focus: #82cfff;
+  --glow: #1b2c4e;
+  --dot: rgb(232 237 245 / 0.09);
+  --frame: rgb(232 237 245 / 0.08);
   /* How much of each corner a housing has cut off. */
   --cut: 14px;
   font-family: Inter, Vazirmatn, system-ui, sans-serif;
@@ -16,12 +19,12 @@
 html {
   /* A dotted lattice under a soft glow, as behind every animation. */
   background:
-    radial-gradient(circle, rgb(232 237 245 / 0.09) 1px, transparent 1.6px) 0 0 / 48px 48px,
-    radial-gradient(120% 70% at 50% 0%, #1b2c4e 0%, var(--ground) 62%) fixed var(--ground);
+    radial-gradient(circle, var(--dot) 1px, transparent 1.6px) 0 0 / 48px 48px,
+    radial-gradient(120% 70% at 50% 0%, var(--glow) 0%, var(--ground) 62%) fixed var(--ground);
 }
 body { margin: 0 auto; padding: 0 20px 40px; max-width: 1080px; font-size: 16px; line-height: 1.5; }
 /* The thin engraved frame around the stage. */
-body::before { content: ''; position: fixed; inset: 8px; border: 1px solid rgb(232 237 245 / 0.08); pointer-events: none; }
+body::before { content: ''; position: fixed; inset: 8px; border: 1px solid var(--frame); pointer-events: none; }
 a { color: inherit; }
 a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
@@ -65,9 +68,12 @@ h1::after {
 /* An outline would be cut off with the corners, so focus thickens and lights the rim instead. */
 .card:focus-visible { --rim: var(--focus); outline: none; }
 .card:focus-visible::before { inset: 4px; }
+/* High-contrast mode paints over the rim's colours, so focus falls back to an outline inside the corners. */
+@media (forced-colors: active) { .card:focus-visible { outline: 2px solid Highlight; outline-offset: -6px; } }
 .card img { display: block; width: 100%; height: auto; margin-bottom: 8px; }
 .card h2 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
 .card p { margin: 0; color: var(--muted); }
+:lang(fa) :is(h1, .card h2) { letter-spacing: 0; } /* Tracking pushes joined Persian letters into each other. */
 .card small { margin-top: 6px; font-size: 16px; font-weight: 600; color: var(--tone); font-variant-numeric: tabular-nums; }
 
 footer { margin-top: 48px; color: var(--muted); }
@@ -80,8 +86,10 @@ footer a { display: inline-block; line-height: 44px; }
   h1 { margin-top: 64px; font-size: 56px; }
   .lead { margin-bottom: 48px; font-size: 20px; }
   /* A wide plate: the animation's window on one side, its name and reading on the other. */
-  .card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 32px; align-content: center; padding: 20px; }
-  .card img { grid-row: 1 / span 5; margin: 0; }
+  .card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 32px; padding: 20px; }
+  /* The window spans the text rows plus two flexible rows, which take up any height difference so neither side stretches the other. */
+  .card { grid-template-rows: 1fr auto auto auto 1fr; }
+  .card img { grid-row: 1 / span 5; align-self: center; margin: 0; }
   .card h2 { grid-row: 2; font-size: 28px; }
   .card p { grid-row: 3; max-width: 44ch; }
   .card small { grid-row: 4; }
