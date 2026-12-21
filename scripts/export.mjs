@@ -8,7 +8,7 @@ import { preview } from 'vite';
 /** Each explanation: its address, loop length, and the second its social card shows. */
 const PAGES = {
   reasoning: { path: '/', seconds: 90, ogSeconds: 87 },
-  'dense-vs-moe': { path: '/dense-vs-moe/', seconds: 38, ogSeconds: 21 },
+  'dense-vs-moe': { path: '/dense-vs-moe/', seconds: 45, ogSeconds: 21 },
 };
 const PORT = 4179;
 const FRAMES_DIR = 'frames';

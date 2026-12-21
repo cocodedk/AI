@@ -30,6 +30,8 @@ export interface Frame {
   sides: readonly [SideFrame, SideFrame];
   /** How visible the "1.19× faster" in the middle is. */
   ratio: number;
+  /** How visible the closing lines on what each model is for are. */
+  advice: number;
   caption: { id: string; alpha: number };
 }
 
@@ -40,6 +42,9 @@ const MAX_MEMORY = Math.max(...MEMORY_GB);
 const SLOWEST_READ = Math.min(...READ_TOKENS_PER_SECOND);
 const FASTEST_WRITE = Math.max(...WRITE_TOKENS_PER_SECOND);
 const LONGEST_JOB = Math.max(...JOB_SECONDS);
+/** The job's timeline, clock and ratio leave as the "whole" scene ends. */
+const JOB_OUT = SCENES.find((s) => s.id === 'whole')!.end - FADE_SECONDS;
+const JOB_IN = T.job[0] - JOB_LEAD_SECONDS;
 
 /** The experts the MoE model picks for one token: the same pick always gives the same experts. */
 export function expertsFor(pick: number): number[] {
@@ -88,9 +93,9 @@ function sideAt(side: number, w: number, scene: SceneSpec): SideFrame {
     lane = { kind: 'tiles', from: 0, to: Math.floor((LANE_SLOTS * p * WRITE_TOKENS_PER_SECOND[side]) / FASTEST_WRITE) };
     number = { text: String(WRITE_TOKENS_PER_SECOND[side]), unit: 'tokens' };
     litAlpha = p > 0 && p < 1 ? 1 : 0;
-  } else {
-    // The job's timeline and clock stay through the last two scenes.
-    alpha = ramp(w, T.job[0] - JOB_LEAD_SECONDS, T.job[0] - JOB_LEAD_SECONDS + FADE_SECONDS);
+  } else if (scene.id !== 'use') {
+    // The job's timeline and clock stay through the checking and whole-job scenes.
+    alpha = shown(w, JOB_IN, JOB_OUT);
     const clock = ramp(w, ...T.job) * LONGEST_JOB;
     const spent = Math.min(clock, JOB_SECONDS[side]);
     const model = Math.min(spent, MODEL_SECONDS[side]);
@@ -108,7 +113,8 @@ export function buildFrame(t: number): Frame {
   return {
     fade: window4(w, 0, FADE_SECONDS, ...T.fadeOut),
     sides: [sideAt(0, w, s), sideAt(1, w, s)],
-    ratio: s.id === 'whole' ? ramp(w, T.ratioIn, T.ratioIn + FADE_SECONDS) : 0,
+    ratio: s.id === 'whole' ? shown(w, T.ratioIn, JOB_OUT) : 0,
+    advice: s.id === 'use' ? ramp(w, s.start, s.start + FADE_SECONDS) : 0,
     caption: { id: s.id, alpha: window4(w, s.start, s.start + HINT_FADE_SECONDS, s.end - HINT_FADE_SECONDS, s.end) },
   };
 }

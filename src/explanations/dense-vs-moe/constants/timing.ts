@@ -1,7 +1,7 @@
 import type { SceneSpec } from '../../../shared/timeline';
 
-/** The loop and its six scenes, in seconds (issue #17). */
-export const LOOP_SECONDS = 38;
+/** The loop and its seven scenes, in seconds (issues #17 and #19). */
+export const LOOP_SECONDS = 45;
 
 export const SCENES: readonly SceneSpec[] = [
   { id: 'parts', start: 0, end: 7 },
@@ -10,6 +10,7 @@ export const SCENES: readonly SceneSpec[] = [
   { id: 'writing', start: 18, end: 24 },
   { id: 'checking', start: 24, end: 31 },
   { id: 'whole', start: 31, end: 38 },
+  { id: 'use', start: 38, end: 45 },
 ];
 
 /** How long anything takes to fade in or out. */
@@ -25,7 +26,7 @@ export const T = {
   write: [18.8, 23],
   job: [24.8, 29.5],
   ratioIn: 32,
-  fadeOut: [37, 38],
+  fadeOut: [44, 45],
 } as const;
 /** The job timeline appears this long before it starts to fill. */
 export const JOB_LEAD_SECONDS = 0.8;
