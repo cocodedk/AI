@@ -1,15 +1,5 @@
-/** The colours, strokes and spacings of the ornament (issue #23): two illuminated instruments on an engraved ground. */
-export const ORNAMENT = {
-  housingTop: '#263D60',
-  housingBottom: '#111F39',
-  recess: '#0B1428',
-  partFace: '#294363',
-  partShadow: '#0A1224',
-  workTop: '#D8FFAC',
-  workBottom: '#92E94D',
-  tileBevel: '#BFD4F2',
-  tileStroke: '#8FA6C8',
-} as const;
+/** The strokes and spacings of this animation's ornament (issue #23): two illuminated instruments. */
+export { DIAMOND, ORNAMENT, UNDERLINE_GAP, UNDERLINE_PAD } from '../../../shared/constants/ornament';
 
 /** Housing details. */
 export const RIM_WIDTH = 2;
@@ -67,25 +57,12 @@ export const TICK_RADIUS = 15;
 export const TICK_GAP = 28;
 
 /** Type ornament. */
-export const UNDERLINE_GAP = 30;
-export const UNDERLINE_PAD = 36;
-export const UNDERLINE_SPACING = 5;
-export const UNDERLINE_END_ALPHA = 0.15;
-export const DIAMOND = 5;
 export const PLATE_ALPHA = 0.6;
 export const PLATE_BRACKET = 14;
 export const BRACKET_DX = 170;
 export const BRACKET_H = 124;
 export const BRACKET_SERIF = 14;
 
-/** Background: everything stays under this alpha so it never competes with the content. */
-export const GROUND_ALPHA = 0.07;
-export const LATTICE_PITCH = 48;
-export const LATTICE_DOT = 1.2;
-export const ARC_RADII = [270, 310, 350] as const;
-export const BORDER_INSET = 18;
-export const BORDER_TRACE = 46;
-export const VIGNETTE_ALPHA = 0.4;
 
 /** The closing drawings. */
 export const FINALE_STROKE = 3;

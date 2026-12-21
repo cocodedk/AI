@@ -7,16 +7,21 @@ import { ease, ramp, window4 } from './timeline';
 import type { HiddenStateFrame, SideFrame } from './types';
 
 export const SCENE = Object.fromEntries(SCENES.map((s, i) => [s.id, i])) as Record<string, number>;
-const DIM = 0.3;
+/** The side the camera is not studying is hidden, so nothing of it shows at the edge of a close-up. */
+const DIM = 0;
 const BACKGROUND_DIM = 0.38;
 
-/** How brightly a side is drawn: the other side is dimmed while the camera studies one, both behind the mazes. */
-export function dimFor(side: number, w: number): number {
+/** How brightly a side is drawn while the camera studies the other one. */
+export function unstudied(side: number, w: number): number {
   const focusLeft = window4(w, 18, 19.5, 31, 32.5);
   const focusRight = window4(w, 32, 33.5, 45, 46.5);
-  const studied = side === 0 ? focusRight : focusLeft;
+  return 1 - (1 - DIM) * (side === 0 ? focusRight : focusLeft);
+}
+
+/** How brightly a side is drawn: the other side is hidden while the camera studies one, both are dimmed behind the mazes. */
+export function dimFor(side: number, w: number): number {
   const behind = window4(w, T.foreground[0], T.foreground[1], T.background[0], T.background[1]);
-  return Math.min(1 - (1 - DIM) * studied, 1 - (1 - BACKGROUND_DIM) * behind);
+  return Math.min(unstudied(side, w), 1 - (1 - BACKGROUND_DIM) * behind);
 }
 
 export function baseSide(side: number, w: number): SideFrame {

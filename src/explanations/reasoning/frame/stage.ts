@@ -16,6 +16,7 @@ import {
   STAGE_H,
   STRIP_Y,
 } from '../constants/layout';
+import { SIDE_COLOR } from '../constants/look';
 import { HINT_FADE_SECONDS } from '../../../shared/constants/playback';
 import { CAMERA_EASE_SECONDS, SCENES, T } from '../constants/timing';
 import { decodePoint, embedPoint, outputPoint } from './paths';
@@ -25,13 +26,11 @@ import { WIDE_CAMERA } from '../../../shared/view';
 import type { Camera, Frame, Label, MazePlacement } from './types';
 
 const WIDE = WIDE_CAMERA;
-/** Where the camera rests in each scene; it eases from the previous scene's framing. */
-/** How far the small mazes fade while the camera is close on one network, so they do not crowd the heading. */
-const CLOSE_UP_MAZE_FADE = 0.85;
 
+/** Where the camera rests in each scene; it eases from the previous scene's framing. */
 const CAMERAS: readonly Camera[] = [
   WIDE,
-  { x: HALF_W, y: 580, zoom: 1.08 },
+  WIDE,
   { x: SIDE_CENTER_X[0] + 10, y: 570, zoom: 1.5 },
   { x: SIDE_CENTER_X[1] - 10, y: 570, zoom: 1.5 },
   WIDE,
@@ -57,7 +56,7 @@ export function mazesAt(w: number): MazePlacement[] {
     const x = lerp(lerp(HALF_W, SIDE_CENTER_X[side], split), SIDE_CENTER_X[side], fore);
     const y = lerp(lerp(STAGE_H / 2 - 60, MAZE_Y, split), MAZE_FOREGROUND_Y, fore);
     const size = lerp(lerp(MAZE_INTRO, MAZE_SMALL, split), MAZE_FOREGROUND, fore);
-    return { x, y, size, alpha: appear * out * (1 - CLOSE_UP_MAZE_FADE * window4(w, ...T.closeUps)) };
+    return { x, y, size, alpha: appear * out * (1 - window4(w, ...T.closeUps)) };
   });
 }
 
@@ -87,14 +86,14 @@ export function hintsAt(w: number): Label[] {
 }
 
 export function counterLabel(side: number, value: number, alpha: number): Label {
-  return { text: `${S.labels.tokens}: ${value}`, x: SIDE_CENTER_X[side], y: COUNTER_Y, size: 24, alpha };
+  return { text: `${S.labels.tokens}: ${value}`, x: SIDE_CENTER_X[side], y: COUNTER_Y, size: 24, alpha, accent: SIDE_COLOR[side] };
 }
 
 export function headingsAt(w: number): Label[] {
   const alpha = ease(ramp(w, T.headingsIn[0], T.headingsIn[1]));
   return [
-    { text: S.labels.explicit, x: SIDE_CENTER_X[0], y: HEADING_Y, size: 30, alpha, pinTop: true },
-    { text: S.labels.latent, x: SIDE_CENTER_X[1], y: HEADING_Y, size: 30, alpha, pinTop: true },
+    { text: S.labels.explicit, x: SIDE_CENTER_X[0], y: HEADING_Y, size: 30, alpha, pinTop: true, accent: SIDE_COLOR[0] },
+    { text: S.labels.latent, x: SIDE_CENTER_X[1], y: HEADING_Y, size: 30, alpha, pinTop: true, accent: SIDE_COLOR[1] },
   ];
 }
 

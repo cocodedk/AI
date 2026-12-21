@@ -3,6 +3,7 @@ import { HIDDEN_STATE_RADIUS } from '../constants/layout';
 import { STATE_CLUSTERS } from '../constants/sim';
 import type { HiddenStateFrame } from '../frame/types';
 import { createRng } from '../../../shared/rng';
+import { CLOUD } from '../constants/look';
 import { glow, mixColor, type Paint } from './context';
 
 /** Cluster centres in a unit volume: the state is a projection of a high-dimensional vector, not a literal shape. */
@@ -107,7 +108,7 @@ export function drawHiddenState(p: Paint, cloud: Cloud, s: HiddenStateFrame, lat
   const spin = reduced ? 0.6 : p.t * SPIN;
   const dot = 1.7 * p.px;
   ctx.globalCompositeOperation = 'lighter';
-  glow(p, latent ? COLOR.latent : COLOR.activation, s.x, s.y, r * 1.9, 0.16 * s.alpha * dim);
+  glow(p, latent ? COLOR.latent : COLOR.activation, s.x, s.y, r * 1.9, CLOUD.halo * s.alpha * dim);
   for (let c = 0; c < STATE_CLUSTERS; c++) {
     const w = s.weights[c] ?? 0.5;
     const color = latent ? mixColor(COLOR.alternative, COLOR.latent, w) : COLOR.activation;
@@ -115,7 +116,7 @@ export function drawHiddenState(p: Paint, cloud: Cloud, s: HiddenStateFrame, lat
     const scatter = 1 - w;
     ctx.fillStyle = color;
     ctx.strokeStyle = color;
-    ctx.globalAlpha = s.alpha * dim * (0.12 + 0.6 * w);
+    ctx.globalAlpha = s.alpha * dim * (CLOUD.particle + CLOUD.particleGain * w);
     ctx.beginPath();
     const breathe = 0.85 + 0.15 * w;
     for (let i = 0; i < cloud.perCluster; i++) {
@@ -134,7 +135,7 @@ export function drawHiddenState(p: Paint, cloud: Cloud, s: HiddenStateFrame, lat
     }
     ctx.fill();
     if (w > 0.35) {
-      ctx.globalAlpha = s.alpha * dim * 0.35 * w;
+      ctx.globalAlpha = s.alpha * dim * CLOUD.link * w;
       ctx.lineWidth = p.px;
       ctx.beginPath();
       for (let i = 0; i < LINKS && (i + 1) * LINK_STRIDE < cloud.perCluster; i++) {

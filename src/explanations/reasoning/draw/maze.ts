@@ -1,4 +1,7 @@
 import { COLOR } from '../../../shared/constants/colors';
+import { ORNAMENT } from '../../../shared/constants/ornament';
+import { chamfered } from '../../../shared/draw/shapes';
+import { HOUSING } from '../constants/look';
 import { LATENT_CYCLES } from '../constants/sim';
 import type { MazePlacement } from '../frame/types';
 import { cellCol, cellRow, type Maze } from '../sim/maze';
@@ -6,10 +9,33 @@ import { support } from '../sim/reasoning';
 import type { Run } from '../sim/run';
 import { glow, mixColor, type Paint } from './context';
 
-
 function centre(m: Maze, at: MazePlacement, cell: number): [number, number] {
   const s = at.size / m.size;
   return [at.x - at.size / 2 + (cellCol(m, cell) + 0.5) * s, at.y - at.size / 2 + (cellRow(m, cell) + 0.5) * s];
+}
+
+/** The maze sits in a chamfered recess with a rim, like the machines of the other animation; it scales with the maze. */
+function housing(p: Paint, at: MazePlacement): void {
+  const { ctx } = p;
+  const k = at.size / HOUSING.at;
+  const side = at.size + 2 * HOUSING.pad * k;
+  ctx.globalAlpha = at.alpha * HOUSING.recessAlpha;
+  ctx.fillStyle = ORNAMENT.recess;
+  chamfered(ctx, at.x, at.y, side, side, HOUSING.cut * k);
+  ctx.fill();
+  ctx.strokeStyle = COLOR.wall;
+  ctx.globalAlpha = at.alpha * HOUSING.rimAlpha;
+  ctx.lineWidth = Math.max(p.px, HOUSING.rim * k);
+  ctx.stroke();
+  ctx.globalAlpha = at.alpha * HOUSING.innerAlpha;
+  ctx.lineWidth = p.px;
+  const inner = side - 2 * HOUSING.innerInset * k;
+  chamfered(ctx, at.x, at.y, inner, inner, HOUSING.cut * k);
+  ctx.stroke();
+  if (at.size < HOUSING.fastenerFrom) return;
+  ctx.fillStyle = COLOR.wall;
+  const d = inner / 2 - HOUSING.cut * k;
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) ctx.fillRect(at.x + sx * d - HOUSING.fastener / 2, at.y + sy * d - HOUSING.fastener / 2, HOUSING.fastener, HOUSING.fastener);
 }
 
 function walls(p: Paint, m: Maze, at: MazePlacement): void {
@@ -103,6 +129,7 @@ export function drawMaze(p: Paint, run: Run, side: number, at: MazePlacement, pr
   if (at.alpha <= 0) return;
   const m = run.maze;
   p.ctx.save();
+  housing(p, at);
   walls(p, m, at);
   const w = (at.size / m.size) * 0.2;
   if (progress !== null) {

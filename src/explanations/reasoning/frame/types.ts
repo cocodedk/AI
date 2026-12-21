@@ -16,6 +16,8 @@ export interface Label extends Point {
   pinTop?: boolean;
   /** A scene hint: drawn in screen space at the bottom centre, ignoring the camera. */
   caption?: boolean;
+  /** A side's colour: a pinned label becomes an ornamented heading in it, a world label gets a dark plate with brackets in it. */
+  accent?: string;
 }
 
 export interface HiddenStateFrame extends Point {
@@ -55,6 +57,7 @@ export interface SideFrame {
   loopAlpha: number;
   loopPulse: number | null;
   strip: readonly string[];
+  /** The strip's own brightness: it stays readable behind the mazes, so the side's `dim` does not apply to it. */
   stripAlpha: number;
   counter: number;
   counterAlpha: number;
