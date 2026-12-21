@@ -68,6 +68,7 @@ export async function boot(playback: Playback, show: Show): Promise<void> {
   ]);
 
   if (record) {
+    document.documentElement.classList.add('recording');
     (window as unknown as { renderAt: (s: number) => void }).renderAt = (s: number) => {
       playback.seek(s);
       show.render(stage());

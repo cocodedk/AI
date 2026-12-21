@@ -5,9 +5,10 @@ import { mkdirSync, rmSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 
-/** Each explanation: its address, loop length, and the second its social card shows. */
+/** Each explanation: its address, loop length, and the second its social card shows. The introduction has no animation: its card is the page itself. */
 const PAGES = {
-  reasoning: { path: '/', seconds: 90, ogSeconds: 87 },
+  home: { path: '/' },
+  reasoning: { path: '/reasoning/', seconds: 90, ogSeconds: 87 },
   'dense-vs-moe': { path: '/dense-vs-moe/', seconds: 45, ogSeconds: 21 },
   abliteration: { path: '/abliteration/', seconds: 44, ogSeconds: 14 },
 };
@@ -29,13 +30,21 @@ let browser;
 try {
   browser = await chromium.launch();
   const page = await browser.newPage({ viewport: og ? { width: OG.width, height: OG.height } : { width, height } });
-  await page.goto(`http://localhost:${PORT}${PAGE.path}?record`);
-  await page.waitForFunction(() => 'renderAt' in window);
-  if (og) {
+  if (!PAGE.seconds) {
+    if (!og) throw new Error('The introduction has no video; use --og');
+    await page.goto(`http://localhost:${PORT}${PAGE.path}`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: OG.path });
+    console.log(`Wrote ${OG.path}`);
+  } else if (og) {
+    await page.goto(`http://localhost:${PORT}${PAGE.path}?record`);
+    await page.waitForFunction(() => 'renderAt' in window);
     await page.evaluate((s) => window.renderAt(s), OG.seconds);
     await page.locator('canvas').screenshot({ path: OG.path });
     console.log(`Wrote ${OG.path}`);
   } else {
+    await page.goto(`http://localhost:${PORT}${PAGE.path}?record`);
+    await page.waitForFunction(() => 'renderAt' in window);
     rmSync(FRAMES_DIR, { recursive: true, force: true });
     mkdirSync(FRAMES_DIR);
     const total = LOOP_SECONDS * fps;
