@@ -37,7 +37,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
   position: relative; z-index: 1; max-width: min(380px, 100vw - 28px); margin-inline-start: 14px;
   font: 400 14px Inter, Vazirmatn, sans-serif; color: var(--muted); transition: opacity 0.4s;
 }
-.intro { pointer-events: none; padding-top: 30px; }
+.intro { pointer-events: none; padding-top: 58px; }
 .intro h1 { font-size: 18px; font-weight: 600; color: var(--text); margin: 14px 0 4px; }
 .intro p { margin: 0; line-height: 1.45; }
 footer a { color: inherit; display: inline-block; line-height: 44px; }
@@ -90,7 +90,14 @@ body:not(:has(.bar:not(.idle))) :is(.intro, footer:not(:focus-within, :hover)) {
 .menu small { color: var(--muted); }
 
 /* The way back to the introduction: always on the page, left out of a recording. */
-header.site { position: fixed; top: 0; inset-inline-start: 14px; z-index: 1; }
-header.site a { display: inline-block; font: 500 16px Inter, Vazirmatn, sans-serif; line-height: 44px; color: var(--text); }
-header.site a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 6px; }
+header.site { position: fixed; top: 12px; inset-inline-start: 14px; z-index: 1; }
+header.site a {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
+  font: 600 16px Inter, Vazirmatn, sans-serif; color: var(--text); text-decoration: none;
+  background: rgba(10, 16, 28, 0.86); border: 1px solid var(--line); border-radius: 12px;
+}
+header.site a::before { content: '←'; color: var(--accent); }
+[dir='rtl'] header.site a::before { content: '→'; }
+header.site a:hover { border-color: var(--accent); }
+header.site a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .recording header.site { display: none; }
