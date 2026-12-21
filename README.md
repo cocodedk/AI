@@ -10,6 +10,7 @@ Each explanation is a short looping animation, in English, Danish and Persian.
 |---|---|---|---|
 | Chain-of-thought vs latent reasoning | [ai.cocode.dk](https://ai.cocode.dk/) | [/da/](https://ai.cocode.dk/da/) | [/fa/](https://ai.cocode.dk/fa/) |
 | Dense vs mixture of experts | [/dense-vs-moe/](https://ai.cocode.dk/dense-vs-moe/) | [/da/dense-vs-moe/](https://ai.cocode.dk/da/dense-vs-moe/) | [/fa/dense-vs-moe/](https://ai.cocode.dk/fa/dense-vs-moe/) |
+| Abliteration | [/abliteration/](https://ai.cocode.dk/abliteration/) | [/da/abliteration/](https://ai.cocode.dk/da/abliteration/) | [/fa/abliteration/](https://ai.cocode.dk/fa/abliteration/) |
 
 The ☰ button in the control bar lists the explanations; the language links keep you on the same one.
 
@@ -37,6 +38,12 @@ A 45-second looping animation with one short caption per scene. A dense model (l
 
 The numbers are from one test by Joshua Warren, [Dense vs MoE on Real GPU Work](https://joshuawarren.com/blog/dense-vs-moe-head-to-head-selfforge/) (2026-12-20). The words and drawings are our own; the info panel (the **i** button) gives the rest of the results and the link.
 
+## Abliteration
+
+A 44-second looping animation with one short caption per scene. Dots stand for requests inside a language model: harmful and harmless requests form two groups, and the step between the groups is the refusal direction. Seven scenes show the direction found, removed (the model stops refusing), added (it refuses harmless requests), written into the model, and what that means.
+
+It explains the idea from published research and is not a guide to doing it: [Arditi and others (2024)](https://arxiv.org/abs/2406.11717), [Maxime Labonne (2024)](https://huggingface.co/blog/mlabonne/abliteration), [Wollschläger and others (2025)](https://arxiv.org/abs/2502.17420). The dots are an illustration, not measurements.
+
 ## Working on the site
 
 ### Layout
@@ -59,6 +66,7 @@ npm run export -- --4k --fps 60
 npm run export -- --og     # the 1200×630 social card, public/og.png
 npm run export -- --page dense-vs-moe         # the second explanation's video
 npm run export -- --page dense-vs-moe --og    # its social card, public/dense-vs-moe/og.png
+npm run export -- --page abliteration --og    # the third explanation's social card, public/abliteration/og.png
 ```
 
 Each frame is rendered by `renderAt(seconds)` on the page with `?record`, saved to `frames/`, and encoded with ffmpeg (must be installed).

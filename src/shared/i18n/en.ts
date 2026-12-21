@@ -17,6 +17,7 @@ export const en = {
   titles: {
     reasoning: 'Chain-of-thought vs latent reasoning',
     'dense-vs-moe': 'Dense vs mixture of experts',
+    abliteration: 'Abliteration: removing refusal',
   },
 };
 

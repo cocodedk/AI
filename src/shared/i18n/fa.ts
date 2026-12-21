@@ -18,5 +18,6 @@ export const fa: Common = {
   titles: {
     reasoning: 'زنجیرهٔ فکر در برابر استدلال نهفته',
     'dense-vs-moe': 'مدل متراکم در برابر آمیزهٔ متخصص‌ها',
+    abliteration: 'ابلیتریشن: برداشتن امتناع',
   },
 };

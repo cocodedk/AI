@@ -1,25 +1,10 @@
-import { LATIN_FONT, RTL, TEXT_FONT } from '../../../shared/i18n';
 import { GRID_COLS, GRID_PITCH, GRID_SIZE, GRID_Y } from '../constants/layout';
 import { ORNAMENT, TILE_RADIUS_RATIO, TILE_STROKE_GAP_RATIO, TILE_STROKE_RATIO } from '../constants/ornament';
 import { COLOR } from '../../../shared/constants/colors';
 
 import { type Ctx, line, polygon } from '../../../shared/draw/shapes';
 
-export { chamfered, type Ctx, diamond, line, type Points, polygon, withAlpha } from '../../../shared/draw/shapes';
-export const BOLD = 600;
-export const REGULAR = 400;
-
-/** Centred text. Numbers are always drawn left to right, words in the page's direction. */
-export function text(ctx: Ctx, s: string, x: number, y: number, size: number, weight: number, color: string, alpha: number, words = true): void {
-  if (alpha <= 0) return;
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = color;
-  ctx.font = `${weight} ${size}px ${words ? TEXT_FONT : LATIN_FONT}`;
-  ctx.direction = words && RTL ? 'rtl' : 'ltr';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(s, x, y);
-}
+export { BOLD, chamfered, type Ctx, diamond, line, type Points, polygon, REGULAR, text, withAlpha } from '../../../shared/draw/shapes';
 
 /** The path of a regular hexagon with a flat top and bottom. */
 export function hexagon(ctx: Ctx, x: number, y: number, r: number): void {
