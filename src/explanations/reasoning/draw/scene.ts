@@ -1,6 +1,7 @@
-import { backdrop, fadeToBackground } from '../../../shared/backdrop';
+import { fadeToBackground } from '../../../shared/backdrop';
+import { groundLayer } from '../../../shared/draw/ground';
 import { COLOR } from '../../../shared/constants/colors';
-import { HALF_W, MAZE_SMALL, STAGE_H } from '../constants/layout';
+import { HALF_W, STAGE_H } from '../constants/layout';
 import type { Frame } from '../frame/types';
 import type { Run } from '../sim/run';
 import { drawAnswer } from './answer';
@@ -21,6 +22,7 @@ export interface DrawOptions {
   hintY?: number;
 }
 
+const ground = groundLayer();
 let cloud: ReturnType<typeof buildCloud> | null = null;
 let cloudPoints = 0;
 
@@ -31,7 +33,9 @@ export function drawFrame(ctx: CanvasRenderingContext2D, v: View, frame: Frame, 
     cloudPoints = points;
   }
   const { width, height } = ctx.canvas;
-  backdrop(ctx, width, height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.drawImage(ground(v, width, height), 0, 0);
   applyWorld(ctx, v);
   const p: Paint = { ctx, px: 1 / (v.scale * v.cam.zoom), zoom: v.cam.zoom, t: frame.t, labels: opt.labels };
   if (frame.separator > 0) {
@@ -47,15 +51,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, v: View, frame: Frame, 
     drawInput(p, side, s);
     drawTokens(p, side, s);
   });
-  frame.mazes.forEach((m, side) => {
-    const fore = Math.max(0, Math.min(1, (m.size - MAZE_SMALL * 1.2) / MAZE_SMALL));
-    if (fore > 0) {
-      ctx.globalAlpha = 0.82 * fore * m.alpha;
-      ctx.fillStyle = COLOR.background;
-      ctx.fillRect(m.x - m.size * 0.58, m.y - m.size * 0.58, m.size * 1.16, m.size * 1.16);
-    }
-    drawMaze(p, run, side, m, frame.sides[side].mazeProgress, frame.solved);
-  });
+  frame.mazes.forEach((m, side) => drawMaze(p, run, side, m, frame.sides[side].mazeProgress, frame.solved));
   drawAnswer(p, frame.answer);
   if (opt.labels) for (const l of frame.labels) drawLabel(p, l);
   ctx.setTransform(1, 0, 0, 1, 0, 0);

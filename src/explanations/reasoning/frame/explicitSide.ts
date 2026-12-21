@@ -1,13 +1,13 @@
+import { LOOP } from '../constants/look';
 import { PHASE_DECODE, PHASE_EMBED, PHASE_TRAVEL, PREVIEW_TOKEN_CYCLES, SCENES, T, EXPLICIT_PHASES } from '../constants/timing';
 import type { Run } from '../sim/run';
 import { explicitCycle, stateAt } from './cycles';
 import { decodePoint, mix, outputPoint } from './paths';
-import { baseSide, circulationIn, introParts, runIntro, SCENE, uniformWeights, withWeights } from './sides';
+import { baseSide, circulationIn, introParts, runIntro, SCENE, uniformWeights, unstudied, withWeights } from './sides';
 import { ease, phaseOf, ramp } from './timeline';
 import type { SideFrame } from './types';
 
 const SIDE = 0;
-const LOOP_IDLE = 0.22;
 const CONTEXT_MAX = 0.8;
 
 /** Tokens emitted by cycle k at phase progress: a token counts once it has been chosen at the decode plane. */
@@ -76,8 +76,8 @@ export function explicitSide(run: Run, w: number): SideFrame {
   return {
     ...base,
     ...parts,
-    stripAlpha: scene >= SCENE.bottleneck && scene < SCENE.conclusion ? 1 - ramp(w, T.background[0] + 1, T.background[1]) : 0,
-    loopAlpha: base.network * (LOOP_IDLE + (1 - LOOP_IDLE) * Math.max(inLoop, circulationIn(parts.circulate))),
+    stripAlpha: scene >= SCENE.bottleneck && scene < SCENE.conclusion ? (1 - ramp(w, T.background[0] + 1, T.background[1])) * unstudied(SIDE, w) : 0,
+    loopAlpha: base.network * (LOOP.idle + (1 - LOOP.idle) * Math.max(inLoop, circulationIn(parts.circulate))),
     mazeProgress: parts.mazeProgress ?? (scene === SCENE.conclusion ? all : null),
   } as SideFrame;
 }

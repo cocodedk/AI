@@ -69,4 +69,13 @@ describe('frame model', () => {
       expect(f.sides.map((s) => s.mazeProgress)).toEqual([r.tokens.length, LATENT_CYCLES]);
     }
   });
+
+  it('hides the side the camera is not studying and keeps the token strip readable behind the mazes', () => {
+    expect(buildFrame(run, 25).sides.map((s) => s.dim)).toEqual([1, 0]);
+    expect(buildFrame(run, 40).sides.map((s) => s.dim)).toEqual([0, 1]);
+    expect(buildFrame(run, 40).sides[0].stripAlpha).toBe(0);
+    const behind = buildFrame(run, 70).sides[0];
+    expect(behind.dim).toBeLessThan(1);
+    expect(behind.stripAlpha).toBe(1);
+  });
 });

@@ -3,15 +3,11 @@ import { GRID_COLS, GRID_PITCH, GRID_SIZE, GRID_Y } from '../constants/layout';
 import { ORNAMENT, TILE_RADIUS_RATIO, TILE_STROKE_GAP_RATIO, TILE_STROKE_RATIO } from '../constants/ornament';
 import { COLOR } from '../../../shared/constants/colors';
 
-export type Ctx = CanvasRenderingContext2D;
-export type Points = readonly (readonly [number, number])[];
+import { type Ctx, line, polygon } from '../../../shared/draw/shapes';
+
+export { chamfered, type Ctx, diamond, line, type Points, polygon, withAlpha } from '../../../shared/draw/shapes';
 export const BOLD = 600;
 export const REGULAR = 400;
-
-/** A #RRGGBB colour with an alpha, as #RRGGBBAA. */
-export function withAlpha(color: string, alpha: number): string {
-  return `${color}${Math.round(alpha * 255).toString(16).padStart(2, '0')}`;
-}
 
 /** Centred text. Numbers are always drawn left to right, words in the page's direction. */
 export function text(ctx: Ctx, s: string, x: number, y: number, size: number, weight: number, color: string, alpha: number, words = true): void {
@@ -25,35 +21,9 @@ export function text(ctx: Ctx, s: string, x: number, y: number, size: number, we
   ctx.fillText(s, x, y);
 }
 
-/** The path of a rectangle centred on (cx, cy) with its corners cut off. */
-export function chamfered(ctx: Ctx, cx: number, cy: number, w: number, h: number, c: number): void {
-  const [l, r, t, b] = [cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2];
-  polygon(ctx, [[l + c, t], [r - c, t], [r, t + c], [r, b - c], [r - c, b], [l + c, b], [l, b - c], [l, t + c]]);
-}
-
-/** A closed path through the points. */
-export function polygon(ctx: Ctx, points: Points): void {
-  ctx.beginPath();
-  points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-  ctx.closePath();
-}
-
-/** Strokes an open line through the points. */
-export function line(ctx: Ctx, points: Points): void {
-  ctx.beginPath();
-  points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-  ctx.stroke();
-}
-
 /** The path of a regular hexagon with a flat top and bottom. */
 export function hexagon(ctx: Ctx, x: number, y: number, r: number): void {
   polygon(ctx, Array.from({ length: 6 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 3), y + r * Math.sin((i * Math.PI) / 3)] as const));
-}
-
-/** Fills a diamond centred on (x, y). */
-export function diamond(ctx: Ctx, x: number, y: number, r: number): void {
-  polygon(ctx, [[x, y - r], [x + r, y], [x, y + r], [x - r, y]]);
-  ctx.fill();
 }
 
 /** Fills a rounded square centred on (x, y). */

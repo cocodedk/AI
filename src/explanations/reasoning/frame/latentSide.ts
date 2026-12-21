@@ -1,3 +1,4 @@
+import { LOOP } from '../constants/look';
 import { LATENT_CYCLES, STATE_CLUSTERS } from '../constants/sim';
 import { PREVIEW_LATENT_CYCLES, SCENES, T } from '../constants/timing';
 import { support } from '../sim/reasoning';
@@ -9,7 +10,6 @@ import { ease, ramp } from './timeline';
 import type { SideFrame } from './types';
 
 const SIDE = 1;
-const LOOP_IDLE = 0.22;
 
 /** Cluster weights after a fractional number of cycles: cluster i follows branch i (the solution is branch 0). */
 export function latentWeights(run: Run, cycle: number): number[] {
@@ -57,7 +57,7 @@ export function latentSide(run: Run, w: number): SideFrame {
   return {
     ...base,
     ...parts,
-    loopAlpha: base.network * (LOOP_IDLE + (1 - LOOP_IDLE) * Math.max(inLoop, circulationIn(parts.circulate))),
+    loopAlpha: base.network * (LOOP.idle + (1 - LOOP.idle) * Math.max(inLoop, circulationIn(parts.circulate))),
     mazeProgress: parts.mazeProgress ?? null,
   } as SideFrame;
 }
