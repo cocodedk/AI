@@ -75,6 +75,7 @@ body:not(:has(.bar:not(.idle))) :is(.intro, footer:not(:focus-within, :hover)) {
 .menu {
   position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 2;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px; max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 112px); overflow-y: auto;
   background: rgba(10, 16, 28, 0.96); border: 1px solid var(--line); border-radius: 12px;
 }
 .menu[hidden] { display: none; }
